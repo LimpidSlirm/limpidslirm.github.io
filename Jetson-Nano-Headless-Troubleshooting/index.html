@@ -19,15 +19,15 @@
   <meta name="author" content="LimpidSlirm">
   <meta name="keywords" content="">
   
-    <meta name="description" content="这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。 下面按实际处理顺序记录，并在每一步补上对应的原理，说明结论是怎么来的、以及能推到哪一步为止。">
+    <meta name="description" content="这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Jetson Nano 无外设启动排障记录">
 <meta property="og:url" content="https://limpidslirm.github.io/Jetson-Nano-Headless-Troubleshooting/index.html">
 <meta property="og:site_name" content="LimpidSlirm&#39;s Blog">
-<meta property="og:description" content="这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。 下面按实际处理顺序记录，并在每一步补上对应的原理，说明结论是怎么来的、以及能推到哪一步为止。">
+<meta property="og:description" content="这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-20T19:20:00.000Z">
-<meta property="article:modified_time" content="2026-11-21T05:40:22.835Z">
+<meta property="article:modified_time" content="2026-11-21T05:47:41.299Z">
 <meta property="article:author" content="LimpidSlirm">
 <meta property="article:tag" content="Embedded Systems">
 <meta property="article:tag" content="Jetson Nano">
@@ -310,7 +310,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.7k words
+          3.6k words
         
       </span>
     
@@ -379,7 +379,6 @@
               <div class="markdown-body">
                 
                 <p>这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。</p>
-<p>下面按实际处理顺序记录，并在每一步补上对应的原理，说明结论是怎么来的、以及能推到哪一步为止。</p>
 <span id="more"></span>
 
 <h2 id="一、故障链"><a href="#一、故障链" class="headerlink" title="一、故障链"></a>一、故障链</h2><ol>

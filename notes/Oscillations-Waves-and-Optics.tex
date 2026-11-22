@@ -1,0 +1,1941 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+% ============================ 1. 基础页面设置 ================================
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% ============================ 2. 数学基础包与标准定理 ========================
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{bm}                       % 向量/矩阵加粗
+\allowdisplaybreaks                   % 长公式跨页
+
+% 标准学术定理环境
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{property}[theorem]{性质}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{example}{例题}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{注}[section]
+
+% ============================ 3. 字体设置 ====================================
+\usepackage{newtxtext}               % 英文 Times 系列
+\usepackage{newtxmath}               % 数学公式 Times 系列
+
+% ============================ 4. 独立定义环境 ================================
+\usepackage[most]{tcolorbox}
+
+% 定义环境：学术极简浅灰底+细边框
+\newtcbtheorem[number within=section]{definition}{定义}{
+    enhanced,
+    boxrule=0.5pt,
+    arc=0pt,
+    colback=gray!4!white,
+    colframe=black!80,
+    fonttitle=\bfseries\sffamily,
+    coltitle=black,
+    attach boxed title to top left={yshift=-2mm, xshift=2mm},
+    boxed title style={boxrule=0pt, colframe=white, colback=white},
+    separator sign={\ },
+    description font=\normalfont
+}{def}
+
+% ============================ 5. 图表、列表与绘图 ============================
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=2em}
+
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, justification=centering}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.markings, decorations.pathmorphing, calc, patterns}
+
+% ============================ 6. 超链接设置 ==================================
+\usepackage{hyperref}
+\usepackage{cleveref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+}
+
+% ============================ 7. 章节格式 ====================================
+\ctexset{
+    section/name={,},
+    section/number=\arabic{section},
+    section/format=\Large\bfseries,
+    subsection/number=\arabic{section}.\arabic{subsection},
+    subsection/format=\large\bfseries,
+    subsubsection/number=\arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+    subsubsection/format=\normalsize\bfseries
+}
+
+\renewcommand{\baselinestretch}{1.15}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{2em}
+
+% ============================ 8. 页眉页脚 ====================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 大学物理}
+\fancyhead[R]{\small \leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================ 9. 正文开始 ====================================
+\begin{document}
+% 接电磁学笔记（16 页、公式编号至 (36)）继续编号
+\setcounter{page}{17}
+\setcounter{equation}{36}
+% 章节编号接续电磁学（第 5~8 章），本章为第 5 章
+\setcounter{section}{4}
+\section{振动和波动}
+
+振动是自然界中最普遍的运动形式之一。物体在一定位置附近所作的往复运动称为\textbf{机械振动}，电场、磁场等物理量随时间的周期性变化称为\textbf{电磁振动}。简谐振动是最简单、最基本的振动形式，任何复杂的振动都可以看作若干简谐振动的叠加。振动在弹性介质中的传播形成\textbf{机械波}。
+
+\subsection{简谐振动的描述}
+
+\begin{definition}{简谐振动}{shm}
+若物体离开平衡位置的位移 $x$（或角位移）随时间按余弦（或正弦）规律变化，即
+\begin{equation}
+    x = A\cos(\omega t + \varphi)
+\end{equation}
+则称物体作\textbf{简谐振动}。式中 $A>0$ 为振幅，$\omega>0$ 为角频率，$\varphi$ 为初相。
+\end{definition}
+
+\begin{definition}{描述简谐振动的物理量}{shm_quantities}
+\begin{enumerate}
+    \item \textbf{周期} $T$：振动往复一次所需的时间；
+    \item \textbf{频率} $\nu$：单位时间内的振动次数；
+    \item \textbf{角频率} $\omega$：$2\pi$ 秒内的振动次数。
+\end{enumerate}
+三者满足
+\begin{equation}
+    T = \frac{2\pi}{\omega}, \qquad \nu = \frac{1}{T} = \frac{\omega}{2\pi}, \qquad \omega = 2\pi\nu = \frac{2\pi}{T}
+\end{equation}
+\textbf{振幅} $A$ 是最大位移的绝对值；$t$ 时刻的\textbf{相位}为 $\omega t+\varphi$，$t=0$ 时的相位 $\varphi$ 称为\textbf{初相}。振幅和初相由初始条件决定。
+\end{definition}
+
+\begin{theorem}[旋转矢量表示法]
+长度为 $A$ 的矢量 $\bm{A}$ 以角速度 $\omega$ 绕原点 $O$ 逆时针匀速旋转，$t=0$ 时它与 $Ox$ 轴的夹角为 $\varphi$。则该矢量端点在 $Ox$ 轴上的投影
+\begin{equation}
+    x = A\cos(\omega t+\varphi)
+\end{equation}
+恰为一个简谐振动。旋转矢量的模对应振幅，角速度对应角频率，与 $Ox$ 轴的夹角对应相位。
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    \draw[->] (-0.6,0) -- (3.4,0) node[right] {$x$};
+    \draw[->] (0,-2.6) -- (0,2.7) node[above] {$y$};
+    \draw[thick] (0,0) circle (2.8);
+    % 旋转矢量
+    \draw[->,very thick] (0,0) -- (30:2.8);
+    \node[above right] at (30:2.8) {$\bm{A}$};
+    % 端点在 x 轴上的投影
+    \draw[dashed] (30:2.8) -- (30:2.8 |- 0,0);
+    \fill (30:2.8 |- 0,0) circle (1.8pt);
+    \node[below] at (30:2.8 |- 0,0) {$x$};
+    % 相位角
+    \draw[->] (0.8,0) arc (0:30:0.8);
+    \node at (1.72,0.34) {$\omega t+\varphi$};
+    \fill (0,0) circle (1.3pt) node[below left] {$O$};
+\end{tikzpicture}
+\captionof{figure}{简谐振动的旋转矢量表示：矢量 $\bm{A}$ 以角速度 $\omega$ 匀速旋转，其在 $Ox$ 轴上的投影即为振动位移 $x=A\cos(\omega t+\varphi)$}
+\end{minipage}
+\end{center}
+
+\begin{definition}{相位差}{phase_difference}
+两个同频率简谐振动的相位差等于它们的初相差：
+\begin{equation}
+    \Delta\varphi = (\omega t+\varphi_2)-(\omega t+\varphi_1)=\varphi_2-\varphi_1
+\end{equation}
+当 $\Delta\varphi=\pm 2k\pi$ 时两振动\textbf{同相}；当 $\Delta\varphi=\pm(2k+1)\pi$ 时两振动\textbf{反相}。若 $\Delta\varphi>0$，称第二个振动比第一个振动\textbf{超前}（第一个振动比第二个振动落后）。超前与落后的判断以 $|\Delta\varphi|<\pi$ 为准。
+\end{definition}
+
+\begin{theorem}[简谐振动的速度与加速度]
+对 $x=A\cos(\omega t+\varphi)$ 求导得
+\begin{equation}
+    v = \frac{\mathrm{d}x}{\mathrm{d}t} = -A\omega\sin(\omega t+\varphi)
+      = A\omega\cos\!\left(\omega t+\varphi+\frac{\pi}{2}\right)
+\end{equation}
+\begin{equation}
+    a = \frac{\mathrm{d}v}{\mathrm{d}t} = -A\omega^2\cos(\omega t+\varphi)
+      = A\omega^2\cos(\omega t+\varphi+\pi)
+\end{equation}
+速度、加速度均作与位移同频率的简谐振动，幅值分别为 $v_m=A\omega$、$a_m=A\omega^2$。速度相位比位移超前 $\pi/2$，加速度相位比位移超前 $\pi$（即加速度与位移反相）。
+\end{theorem}
+
+\begin{example}[由振动曲线求振动表达式]
+一质点作简谐振动，其 $x-t$ 曲线如图所示。已知 $t=0$ 时质点位于 $x=1\,\mathrm{cm}$ 处且向 $x$ 轴正方向运动，振动周期 $T=2\,\mathrm{s}$，振幅 $A=2\,\mathrm{cm}$。求：（1）振动表达式；（2）$t=0$ 时的速度和加速度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+    \draw[->] (-0.4,0) -- (6.4,0) node[right] {$t/\mathrm{s}$};
+    \draw[->] (0,-2.7) -- (0,2.9) node[above] {$x/\mathrm{cm}$};
+    \draw[thick,domain=0:5.9,samples=250] plot (\x,{2*cos(deg(pi*\x/2 - pi/3))});
+    \draw[dashed] (0,2) -- (0.667,2);
+    \draw[dashed] (0.667,0) -- (0.667,2);
+    \draw[dashed] (0,1) -- (0,1);
+    \fill (0,1) circle (1.8pt);
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,2) {$2$};
+    \node[left] at (0,-2) {$-2$};
+    \node[below] at (0.667,0) {$\frac{2}{3}$};
+    \node[below] at (2,0) {$2$};
+    \node[below] at (4,0) {$4$};
+\end{tikzpicture}
+\captionof{figure}{质点振动的 $x-t$ 曲线}
+\end{center}
+
+\textbf{解}：
+（1）由曲线读出 $A=2\,\mathrm{cm}$，$T=2\,\mathrm{s}$，故
+\begin{equation*}
+    \omega=\frac{2\pi}{T}=\pi\ \mathrm{rad/s}
+\end{equation*}
+设 $x=A\cos(\omega t+\varphi)$。由初始条件 $x_0=1\,\mathrm{cm}$、$v_0>0$：
+\begin{equation*}
+    \cos\varphi=\frac{x_0}{A}=\frac{1}{2}, \qquad \sin\varphi<0
+\end{equation*}
+故 $\varphi=-\dfrac{\pi}{3}$，振动表达式为
+\begin{equation}
+    x=2\cos\!\left(\pi t-\frac{\pi}{3}\right)\ \mathrm{cm}
+\end{equation}
+
+（2）由速度、加速度表达式
+\begin{equation*}
+    v=-2\pi\sin\!\left(\pi t-\frac{\pi}{3}\right)\ \mathrm{cm/s}, \qquad
+    a=-2\pi^2\cos\!\left(\pi t-\frac{\pi}{3}\right)\ \mathrm{cm/s^2}
+\end{equation*}
+代入 $t=0$：
+\begin{equation*}
+    v_0=\pi\sqrt{3}\approx 5.44\ \mathrm{cm/s}\ (\text{沿 }x\text{ 正方向}), \qquad
+    a_0=-\pi^2\approx -9.87\ \mathrm{cm/s^2}\ (\text{沿 }x\text{ 负方向})
+\end{equation*}
+\end{example}
+
+\subsection{简谐振动的动力学特征}
+
+\begin{theorem}[简谐振动的动力学判据]
+若物体所受合力满足线性回复力
+\begin{equation}
+    F=-kx \qquad (k>0)
+\end{equation}
+或加速度与位移成正比且反向
+\begin{equation}
+    a=-\omega^2 x, \qquad \omega=\sqrt{\frac{k}{m}}
+\end{equation}
+等价地，运动微分方程为
+\begin{equation}
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\omega^2x=0
+\end{equation}
+则物体作简谐振动。上述三种表述是判断简谐振动的等价依据。
+\end{theorem}
+
+\begin{definition}{弹簧振子}{spring_oscillator}
+由轻弹簧（劲度系数 $k$）与质量为 $m$ 的刚体（质点）组成的振动系统。取平衡位置为坐标原点，则
+\begin{equation}
+    T=2\pi\sqrt{\frac{m}{k}}, \qquad \nu=\frac{1}{2\pi}\sqrt{\frac{k}{m}}, \qquad \omega=\sqrt{\frac{k}{m}}
+\end{equation}
+周期和频率完全由系统的固有性质（$m$、$k$）决定。
+\end{definition}
+
+\begin{theorem}[单摆与复摆]
+\textbf{单摆}在小角度（$\theta\ll 1$，$\sin\theta\approx\theta$）摆动时作简谐振动：
+\begin{equation}
+    \frac{\mathrm{d}^2s}{\mathrm{d}t^2}+\frac{g}{l}s=0, \qquad T=2\pi\sqrt{\frac{l}{g}}
+\end{equation}
+\textbf{复摆}（刚体绕固定水平轴摆动）在小角度下同样作简谐振动：
+\begin{equation}
+    J\frac{\mathrm{d}^2\theta}{\mathrm{d}t^2}+mgr_c\theta=0, \qquad T=2\pi\sqrt{\frac{J}{mgr_c}}
+\end{equation}
+其中 $J$ 为刚体对转轴的转动惯量，$r_c$ 为质心到转轴的距离。
+\end{theorem}
+
+\begin{theorem}[由初始条件确定振幅与初相]
+设 $t=0$ 时 $x=x_0$、$v=v_0$，则
+\begin{equation}
+    A=\sqrt{x_0^2+\frac{v_0^2}{\omega^2}}, \qquad \tan\varphi=-\frac{v_0}{\omega x_0}
+\end{equation}
+初相所在象限由 $x_0$ 与 $v_0$ 的符号共同确定：$x_0>0$ 时 $\cos\varphi>0$，$v_0<0$ 时 $\sin\varphi>0$。
+\end{theorem}
+
+\begin{theorem}[简谐振动的能量]
+弹簧振子的动能与势能分别为
+\begin{equation}
+    E_k=\frac{1}{2}mv^2=\frac{1}{2}kA^2\sin^2(\omega t+\varphi), \qquad
+    E_p=\frac{1}{2}kx^2=\frac{1}{2}kA^2\cos^2(\omega t+\varphi)
+\end{equation}
+总机械能守恒：
+\begin{equation}
+    E=E_k+E_p=\frac{1}{2}kA^2=\frac{1}{2}m\omega^2A^2
+\end{equation}
+动能与势能均随时间周期性变化，且变化同步（同时达到最大、同时为零），二者相互转化而总能量保持不变。弹簧振子是一个封闭保守系统。
+\end{theorem}
+
+\begin{example}[弹簧—滑轮系统的简谐振动]
+如图，劲度系数为 $k$ 的弹簧一端固定，另一端通过跨过滑轮的轻绳与质量为 $m$ 的物体相连。滑轮半径为 $R$、转动惯量为 $J$，绳与滑轮间无相对滑动。开始时托住物体使绳刚好拉直、弹簧无形变，$t=0$ 时释放物体。证明物体作简谐振动，并求振动周期与振动表达式。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+    % 天花板
+    \draw[thick] (-3.0,2.6) -- (-1.1,2.6);
+    \foreach \x in {-2.95,-2.65,-2.35,-2.05,-1.75,-1.45} {
+        \draw[thick] (\x,2.6) -- ++(-0.18,0.28);
+    }
+    % 弹簧（竖直悬挂）
+    \draw[thick,decoration={zigzag,segment length=5pt,amplitude=4pt},decorate] (-2.05,2.6) -- (-2.05,1.65);
+    % 轻绳：水平段 → 绕过滑轮 → 竖直段
+    \draw[thick] (-2.05,1.65) -- (0,1.65);
+    \draw[thick] (0,1.1) circle (0.55);
+    \fill (0,1.1) circle (1.3pt);
+    \draw[thick] (0.55,1.1) -- (0.55,-0.3);
+    % 物体
+    \draw[fill=gray!20,thick] (0.25,-0.3) rectangle (0.85,-0.95);
+    \node at (0.55,-0.62) {$m$};
+    % 重力
+    \draw[->,thick] (0.55,-0.95) -- (0.55,-1.45) node[below] {$mg$};
+    % 位移坐标轴
+    \draw[->,thick] (1.35,0.35) -- (1.35,-1.05) node[below] {$x$};
+    % 滑轮标注
+    \node[left] at (-0.62,1.1) {$J,\ R$};
+\end{tikzpicture}
+\captionof{figure}{弹簧—滑轮—物体系统}
+\end{center}
+
+\textbf{解}：
+设平衡时弹簧伸长 $x_0$，则 $mg=kx_0$。取平衡位置为坐标原点、向下为 $x$ 正方向。设某时刻物体位移为 $x$，绳中张力为 $T$，滑轮所受摩擦力矩由弹簧力 $f=k(x+x_0)$ 产生。对物体和滑轮分别列方程：
+\begin{equation*}
+    mg-T=ma, \qquad TR-fR=J\alpha, \qquad a=R\alpha, \qquad f=k(x+x_0)
+\end{equation*}
+消去 $T$、$f$、$\alpha$，并利用 $mg=kx_0$，得
+\begin{equation*}
+    -kx=\left(m+\frac{J}{R^2}\right)\frac{\mathrm{d}^2x}{\mathrm{d}t^2}
+\quad\Longrightarrow\quad
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\frac{k}{m+J/R^2}x=0
+\end{equation*}
+故物体作简谐振动，角频率与周期为
+\begin{equation}
+    \omega=\sqrt{\frac{k}{m+J/R^2}}, \qquad T=2\pi\sqrt{\frac{m+J/R^2}{k}}
+\end{equation}
+初始条件为 $x_0'=-mg/k$（$t=0$ 时物体在平衡位置上方）、$v_0=0$，故 $A=mg/k$、$\varphi=\pi$，振动表达式为
+\begin{equation}
+    x=\frac{mg}{k}\cos(\omega t+\pi)=-\frac{mg}{k}\cos\omega t
+\end{equation}
+\end{example}
+
+\begin{example}[比重计的振动]
+质量为 $m$ 的比重计放在密度为 $\rho$ 的液体中，圆管截面积为 $S$。证明比重计在竖直方向被推动后的振动为简谐振动，并求周期。
+
+\textbf{解}：
+取平衡位置为坐标原点，向下为 $x$ 正方向。平衡时 $mg=\rho V_0g$，$V_0$ 为平衡时排开液体的体积。当比重计向下位移 $x$ 时，浮力增量为 $\rho gSx$，合外力为
+\begin{equation*}
+    F=mg-\rho(V_0+Sx)g=-\rho gSx
+\end{equation*}
+由牛顿第二定律
+\begin{equation*}
+    m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\rho gSx=0
+\end{equation*}
+这是简谐振动方程，角频率与周期为
+\begin{equation}
+    \omega=\sqrt{\frac{\rho gS}{m}}, \qquad T=2\pi\sqrt{\frac{m}{\rho gS}}
+\end{equation}
+\end{example}
+
+\subsection{简谐振动的合成}
+
+\begin{theorem}[同方向同频率简谐振动的合成]
+两个同方向、同频率的简谐振动
+\begin{equation*}
+    x_1=A_1\cos(\omega t+\varphi_1), \qquad x_2=A_2\cos(\omega t+\varphi_2)
+\end{equation*}
+的合振动仍为同频率的简谐振动 $x=A\cos(\omega t+\varphi)$，其中
+\begin{equation}
+    A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}
+\end{equation}
+\begin{equation}
+    \tan\varphi=\frac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2}
+\end{equation}
+\end{theorem}
+
+\begin{property}[同相与反相的合成]
+当 $\varphi_2-\varphi_1=\pm 2k\pi$ 时，两振动同相，
+\begin{equation}
+    A=A_1+A_2, \qquad \varphi=\varphi_1=\varphi_2
+\end{equation}
+当 $\varphi_2-\varphi_1=\pm(2k+1)\pi$ 时，两振动反相，
+\begin{equation}
+    A=|A_1-A_2|
+\end{equation}
+此时合振动的相位与振幅较大的分振动相同。
+\end{property}
+
+\begin{theorem}[多个等幅同频振动的合成]
+$n$ 个同方向、同频率、振幅均为 $a$ 的简谐振动，初相依次相差 $\delta$，则合振动为
+\begin{equation}
+    x=a\frac{\sin(n\delta/2)}{\sin(\delta/2)}\cos\!\left(\omega t+\frac{n-1}{2}\delta\right)
+\end{equation}
+当 $\delta\to 0$ 时，$A\to na$，各分振动同相叠加，合振幅最大。
+\end{theorem}
+
+\begin{definition}{拍}{beats}
+两个同方向、频率相近（$|\nu_2-\nu_1|\ll\nu_1,\nu_2$）的简谐振动合成时，合振动可近似看作振幅随时间缓慢变化的准简谐振动：
+\begin{equation}
+    x=2A\cos\!\left(2\pi\frac{\nu_2-\nu_1}{2}t\right)\cos\!\left(2\pi\frac{\nu_2+\nu_1}{2}t\right)
+\end{equation}
+振幅时强时弱的现象称为\textbf{拍}。拍频（单位时间内加强或减弱的次数）为
+\begin{equation}
+    \nu_{\text{拍}}=|\nu_2-\nu_1|
+\end{equation}
+合振动的“频率”为 $(\nu_1+\nu_2)/2$。
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82,>=Stealth]
+    \draw[->] (-0.2,0) -- (8.4,0) node[right] {$t$};
+    \draw[->] (0,-2.4) -- (0,2.6) node[above] {$x$};
+    \draw[thick,domain=0:8,samples=400] plot (\x,{1.9*cos(deg(0.5*pi*\x))*cos(deg(4*pi*\x))});
+    \draw[dashed,domain=0:8,samples=200] plot (\x,{1.9*cos(deg(0.5*pi*\x))});
+    \draw[dashed,domain=0:8,samples=200] plot (\x,{-1.9*cos(deg(0.5*pi*\x))});
+\end{tikzpicture}
+\captionof{figure}{拍的形成：虚线为缓慢变化的振幅包络}
+\end{center}
+
+\begin{theorem}[相互垂直的同频率简谐振动的合成]
+质点同时参与两个相互垂直、同频率的简谐振动
+\begin{equation*}
+    x=A_1\cos(\omega t+\varphi_1), \qquad y=A_2\cos(\omega t+\varphi_2)
+\end{equation*}
+消去时间 $t$ 得轨迹方程
+\begin{equation}
+    \frac{x^2}{A_1^2}+\frac{y^2}{A_2^2}-\frac{2xy}{A_1A_2}\cos(\varphi_2-\varphi_1)=\sin^2(\varphi_2-\varphi_1)
+\end{equation}
+一般情况下轨迹为椭圆，称为\textbf{椭圆偏振}（椭圆振动）。轨迹的形状由振幅和相位差决定。
+\end{theorem}
+
+\begin{property}[垂直合成轨迹的几种特例]
+\begin{enumerate}
+    \item $\varphi_2-\varphi_1=0$ 或 $2k\pi$：轨迹为直线 $y=\dfrac{A_2}{A_1}x$，斜率为正，质点作直线简谐振动；
+    \item $\varphi_2-\varphi_1=\pm(2k+1)\pi$：轨迹为直线 $y=-\dfrac{A_2}{A_1}x$，斜率为负；
+    \item $\varphi_2-\varphi_1=\pm\pi/2$ 且 $A_1=A_2$：轨迹为圆；$y$ 超前 $x$ 时为顺时针，$y$ 落后 $x$ 时为逆时针；
+    \item 其他相位差：轨迹为椭圆。
+\end{enumerate}
+\end{property}
+
+\begin{remark}[李萨如图形]
+当两个相互垂直的振动频率不同，且 $\omega_1/\omega_2=n_1/n_2$ 为有理数时，合振动轨迹是闭合曲线，称为\textbf{李萨如图形}。图形与两振动的频率比、相位差有关，可用于比较频率。
+\end{remark}
+
+\begin{example}[同方向同频率振动的合成]
+已知两个同方向、同频率的简谐振动
+\begin{equation*}
+    x_1=2\cos\!\left(10\pi t+\frac{\pi}{2}\right), \qquad
+    x_2=2\cos(10\pi t-\pi)
+\end{equation*}
+（1）求合振动的表达式；（2）若另有 $x_3=3\cos(10\pi t+\theta)$，求 $\theta$ 为何值时三者叠加后合振幅最大或最小。
+
+\textbf{解}：
+（1）$A_1=A_2=2$，相位差
+\begin{equation*}
+    \Delta\varphi=\varphi_2-\varphi_1=-\pi-\frac{\pi}{2}=-\frac{3\pi}{2}\equiv\frac{\pi}{2}
+\end{equation*}
+故
+\begin{equation*}
+    A=\sqrt{2^2+2^2+2\cdot 2\cdot 2\cos\frac{\pi}{2}}=2\sqrt{2}
+\end{equation*}
+由
+\begin{equation*}
+    \tan\varphi=\frac{2\sin\frac{\pi}{2}+2\sin(-\pi)}{2\cos\frac{\pi}{2}+2\cos(-\pi)}=\frac{2}{-2}=-1
+\end{equation*}
+且 $\cos\varphi<0$，得 $\varphi=3\pi/4$。合振动为
+\begin{equation*}
+    x=2\sqrt{2}\cos\!\left(10\pi t+\frac{3\pi}{4}\right)
+\end{equation*}
+
+（2）三振动同相时合振幅最大，故
+\begin{equation*}
+    \theta=2k\pi+\frac{3\pi}{4}, \qquad A_{\max}=3+2\sqrt{2}
+\end{equation*}
+三振动中 $x_3$ 与合振动 $x$ 反相时合振幅最小，故
+\begin{equation*}
+    \theta=2k\pi+\frac{7\pi}{4}, \qquad A_{\min}=\left|3-2\sqrt{2}\right|
+\end{equation*}
+\end{example}
+
+\subsection{阻尼振动\quad 受迫振动\quad 共振}
+
+\begin{definition}{阻尼振动}{damped_oscillation}
+振动系统在阻力作用下能量不断损失、振幅不断减小的振动称为\textbf{阻尼振动}。设阻力 $f_r=-\gamma v$，则动力学方程为
+\begin{equation}
+    m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-kx-\gamma\frac{\mathrm{d}x}{\mathrm{d}t}
+\quad\Longrightarrow\quad
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+2\beta\frac{\mathrm{d}x}{\mathrm{d}t}+\omega_0^2x=0
+\end{equation}
+其中 $\omega_0=\sqrt{k/m}$ 为固有角频率，$\beta=\gamma/(2m)$ 为阻尼系数。
+\end{definition}
+
+\begin{theorem}[阻尼振动的三种情形]
+\begin{enumerate}
+    \item \textbf{欠阻尼}（$\beta<\omega_0$）：系统作准周期振动，
+    \begin{equation}
+        x=Ae^{-\beta t}\cos\!\left(\sqrt{\omega_0^2-\beta^2}\,t+\varphi\right), \qquad
+        T=\frac{2\pi}{\sqrt{\omega_0^2-\beta^2}}>T_0
+    \end{equation}
+    振幅按指数规律衰减，准周期大于无阻尼自由振动周期。
+    \item \textbf{过阻尼}（$\beta>\omega_0$）：物体从最大位移处缓慢回到平衡位置，不作往复运动。
+    \item \textbf{临界阻尼}（$\beta=\omega_0$）：物体不再作往复运动的极限情形，回到平衡位置最快。
+\end{enumerate}
+\end{theorem}
+
+\begin{definition}{受迫振动}{forced_oscillation}
+系统在周期性驱动力 $F=F_0\cos\omega t$ 的持续作用下产生的振动称为\textbf{受迫振动}。动力学方程为
+\begin{equation}
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+2\beta\frac{\mathrm{d}x}{\mathrm{d}t}+\omega_0^2x=f_0\cos\omega t, \qquad f_0=\frac{F_0}{m}
+\end{equation}
+经过暂态过程后进入稳定状态，系统按驱动力的频率作简谐振动：
+\begin{equation}
+    x=A\cos(\omega t+\varphi)
+\end{equation}
+\begin{equation}
+    A=\frac{f_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}}, \qquad
+    \tan\varphi=-\frac{2\beta\omega}{\omega_0^2-\omega^2}
+\end{equation}
+稳定受迫振动的频率等于驱动力的频率，与系统的固有频率无关。
+\end{definition}
+
+\begin{definition}{共振}{resonance}
+当驱动力频率接近某一特定频率时，受迫振动的位移幅值或速度幅值达到最大，这种现象称为\textbf{共振}。
+\begin{enumerate}
+    \item \textbf{位移共振}：$\omega_r=\sqrt{\omega_0^2-2\beta^2}$，
+    \begin{equation}
+        A_r=\frac{f_0}{2\beta\sqrt{\omega_0^2-\beta^2}}
+    \end{equation}
+    \item \textbf{速度共振}：$\omega_v=\omega_0=\sqrt{k/m}$，与阻尼无关；速度幅值
+    \begin{equation}
+        v_{\max}=\frac{f_0}{2\beta}=\frac{F_0}{\gamma}
+    \end{equation}
+    此时驱动力与速度同相，驱动力始终做正功，系统速度达到最大。
+\end{enumerate}
+阻尼越小，共振角频率越接近固有频率，共振幅值越大。零阻尼时 $\omega_r=\omega_v=\omega_0$。
+\end{definition}
+
+\subsection{机械波的产生与传播}
+
+\begin{definition}{机械波}{mechanical_wave}
+振动在弹性介质中的传播称为\textbf{机械波}。机械波产生的条件是：存在\textbf{波源}和\textbf{弹性介质}。介质中各质元只在平衡位置附近振动，并不随波迁移，波传播的是振动状态（相位）和能量。
+\begin{itemize}
+    \item \textbf{横波}：质元振动方向与波的传播方向垂直，存在波峰与波谷，只能在固体中传播；
+    \item \textbf{纵波}：质元振动方向与波的传播方向平行，存在稀疏与稠密区域，可在固体、液体和气体中传播。
+\end{itemize}
+\end{definition}
+
+\begin{definition}{波面、波线与波前}{wave_surface}
+\textbf{波面}是相位相同的点所构成的面；\textbf{波前}是最前方的波面；\textbf{波线}是沿波的传播方向画出的带箭头的线。波面为平面的波称为\textbf{平面波}，波面为球面的波称为\textbf{球面波}。
+\end{definition}
+
+\begin{definition}{波长、波数与波速}{wavelength}
+\textbf{波长} $\lambda$ 为沿波的传播方向相邻同相位点之间的距离；\textbf{波数}定义为 $k=1/\lambda$（单位长度内的完整波形数）；\textbf{波速} $u$ 为单位时间内振动状态传播的距离。三者满足
+\begin{equation}
+    u=\lambda\nu=\frac{\lambda}{T}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[介质中的波速]
+波速由介质的性质决定：
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{ll}
+\toprule
+\textbf{介质与波型} & \textbf{波速} \\
+\midrule
+绳（弦）中的横波 & $\displaystyle u=\sqrt{\frac{F_T}{\mu}}$，$F_T$ 为张力，$\mu$ 为线密度 \\[2mm]
+固体中的纵波 & $\displaystyle u=\sqrt{\frac{Y}{\rho}}$，$Y$ 为杨氏模量 \\[2mm]
+固体中的横波 & $\displaystyle u=\sqrt{\frac{G}{\rho}}$，$G$ 为切变模量 \\[2mm]
+液体、气体中的纵波 & $\displaystyle u=\sqrt{\frac{B}{\rho}}$，$B$ 为体积模量 \\[2mm]
+理想气体中的声波 & $\displaystyle u=\sqrt{\frac{\gamma p}{\rho}}=\sqrt{\frac{\gamma RT}{M}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+由于固体中 $G<Y$，故固体中横波波速小于纵波波速。
+\end{theorem}
+
+\subsection{平面简谐波的波函数}
+
+\begin{definition}{平面简谐波的波函数}{wave_function}
+设坐标原点 $O$ 处质元的振动方程为 $y_0=A\cos(\omega t+\varphi)$，波沿 $x$ 轴正方向以波速 $u$ 传播，且介质不吸收波的能量，则平衡位置坐标为 $x$ 的质元在 $t$ 时刻的位移为
+\begin{equation}
+    y(x,t)=A\cos\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right]
+\end{equation}
+若波沿 $x$ 轴负方向传播，则
+\begin{equation}
+    y(x,t)=A\cos\left[\omega\left(t+\frac{x}{u}\right)+\varphi\right]
+\end{equation}
+利用 $\omega=2\pi/T$、$u=\lambda/T$，波函数还可写成
+\begin{equation}
+    y(x,t)=A\cos\left[2\pi\left(\frac{t}{T}-\frac{x}{\lambda}\right)+\varphi\right]
+    =A\cos\left[\frac{2\pi}{\lambda}(ut-x)+\varphi\right]
+\end{equation}
+\end{definition}
+
+\begin{property}[波函数的物理意义]
+\begin{enumerate}
+    \item 固定 $x$：$y=y(t)$ 表示该处质元的振动方程；
+    \item 固定 $t$：$y=y(x)$ 表示该时刻的波形图，相邻同相点间距为 $\lambda$；
+    \item $x$、$t$ 均变：表示振动状态以波速 $u$ 沿传播方向移动，经过时间 $\Delta t$ 波形平移 $u\Delta t$。
+\end{enumerate}
+沿波的传播方向，各质元的相位依次落后；$x$ 处的相位比原点落后 $2\pi x/\lambda$。
+\end{property}
+
+\begin{example}[由参考点振动求波函数]
+一平面简谐波以波速 $u=20\,\mathrm{m/s}$ 沿 $x$ 轴负方向传播。已知 $A$ 点的振动方程为 $y_A=3\cos(4\pi t)$（SI 单位）。（1）以 $A$ 点为坐标原点求波函数；（2）以距 $A$ 点 $5\,\mathrm{m}$、位于波传播方向一侧的 $B$ 点为坐标原点求波函数。
+
+\textbf{解}：
+（1）波沿 $x$ 轴负方向传播，故
+\begin{equation*}
+    y(x,t)=3\cos\left[4\pi\left(t+\frac{x}{20}\right)\right]
+\end{equation*}
+
+（2）$A$ 点为原点时 $B$ 点坐标为 $x_B=-5\,\mathrm{m}$，其振动方程为
+\begin{equation*}
+    y_B=3\cos\left[4\pi\left(t-\frac{5}{20}\right)\right]=3\cos(4\pi t-\pi)
+\end{equation*}
+以 $B$ 为原点、坐标记为 $x'$，波仍沿 $x'$ 负方向传播，故
+\begin{equation*}
+    y(x',t)=3\cos\left[4\pi\left(t+\frac{x'}{20}\right)-\pi\right]
+\end{equation*}
+\end{example}
+
+\begin{remark}[由波形图求波函数的方法]
+先由波形图读出振幅 $A$ 与波长 $\lambda$，求出 $\omega=2\pi u/\lambda$；再选定参考点，由该点的位移和速度方向确定初相 $\varphi$；最后按波的传播方向写出 $t\mp x/u$ 形式的波函数。也可由波形平移方向判断某点下一时刻的运动方向。
+\end{remark}
+
+\subsection{波的能量}
+
+\begin{theorem}[波的能量密度]
+在平面简谐波传播的介质中，取体积元 $\Delta V$，其动能与势能分别为
+\begin{equation}
+    \Delta E_k=\Delta E_p=\frac{1}{2}\rho \Delta V\,\omega^2A^2\sin^2\left[\omega\left(t-\frac{x}{u}\right)\right]
+\end{equation}
+总机械能
+\begin{equation}
+    \Delta E=\rho \Delta V\,\omega^2A^2\sin^2\left[\omega\left(t-\frac{x}{u}\right)\right]
+\end{equation}
+能量密度为
+\begin{equation}
+    w=\frac{\Delta E}{\Delta V}=\rho\omega^2A^2\sin^2\left[\omega\left(t-\frac{x}{u}\right)\right]
+\end{equation}
+动能密度与势能密度相等且同步变化：$w_k=w_p=w/2$。平均能量密度为
+\begin{equation}
+    \bar{w}=\frac{1}{T}\int_0^T w\,\mathrm{d}t=\frac{1}{2}\rho\omega^2A^2
+\end{equation}
+\end{theorem}
+
+\begin{definition}{能流与波的强度}{wave_intensity}
+单位时间内通过某一截面的波动能量称为\textbf{能流}（波的功率）：
+\begin{equation}
+    P=\bar{w}u\Delta S
+\end{equation}
+单位时间内通过单位垂直面积的平均能量称为\textbf{波的强度}（能流密度）：
+\begin{equation}
+    I=\frac{P}{\Delta S}=\bar{w}u=\frac{1}{2}\rho A^2\omega^2u
+\end{equation}
+\end{definition}
+
+\begin{theorem}[球面波的振幅]
+球面波在介质中传播时，通过各球面的总功率相等：
+\begin{equation}
+    I_1\cdot 4\pi r_1^2=I_2\cdot 4\pi r_2^2
+\end{equation}
+由于 $I\propto A^2$，故
+\begin{equation}
+    \frac{A_1}{A_2}=\frac{r_2}{r_1}
+\end{equation}
+球面波的波函数为
+\begin{equation}
+    y=\frac{A_0}{r}\cos\left[\omega\left(t-\frac{r}{u}\right)+\varphi\right]
+\end{equation}
+\end{theorem}
+
+\subsection{波的干涉与驻波}
+
+\begin{property}[波的叠加原理]
+几列波在同一介质中相遇时，每列波都保持原有的传播方向、振动方向和频率等特性，不受其他波的影响；相遇区域内任一点质元的振动是各列波单独存在时在该点引起的振动的合成。
+\end{property}
+
+\begin{definition}{相干条件}{coherence}
+两列波满足以下条件时，叠加后能在空间形成稳定的振动加强和减弱的分布，称为\textbf{波的干涉}：
+\begin{enumerate}
+    \item 振动方向相同；
+    \item 频率相同；
+    \item 相位差恒定。
+\end{enumerate}
+这样的波源称为\textbf{相干波源}。
+\end{definition}
+
+\begin{theorem}[干涉的合振幅与强度]
+两相干波源 $S_1$、$S_2$ 的振动分别为 $y_{S1}=A_{10}\cos(\omega t+\varphi_1)$、$y_{S2}=A_{20}\cos(\omega t+\varphi_2)$，在 $P$ 点引起的分振动振幅分别为 $A_1$、$A_2$，相位差为
+\begin{equation}
+    \Delta\varphi=\varphi_2-\varphi_1-2\pi\frac{r_2-r_1}{\lambda}
+\end{equation}
+则 $P$ 点合振幅
+\begin{equation}
+    A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi}
+\end{equation}
+合强度
+\begin{equation}
+    I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi
+\end{equation}
+当 $\Delta\varphi=\pm 2m\pi$ 时干涉相长，$I_{\max}=I_1+I_2+2\sqrt{I_1I_2}$；当 $\Delta\varphi=\pm(2m+1)\pi$ 时干涉相消，$I_{\min}=I_1+I_2-2\sqrt{I_1I_2}$。若 $I_1=I_2$，则 $I_{\max}=4I_1$、$I_{\min}=0$。
+\end{theorem}
+
+\begin{property}[同初相波源的干涉条件]
+当 $\varphi_1=\varphi_2$ 时，相位差仅由波程差 $\delta=r_2-r_1$ 决定：
+\begin{equation}
+    \delta=\pm m\lambda \quad \text{干涉相长}; \qquad
+    \delta=\pm\left(m+\frac{1}{2}\right)\lambda \quad \text{干涉相消}
+\end{equation}
+\end{property}
+
+\begin{example}[两相干波源的干涉]
+两个相干波源 $S_1$、$S_2$ 相距 $L=9\,\mathrm{m}$，振动频率 $\nu=100\,\mathrm{Hz}$，$S_2$ 的相位比 $S_1$ 超前 $\pi/2$，两波在介质中的波速 $u=400\,\mathrm{m/s}$。求两波源连线上哪些点振动加强、哪些点振动减弱。
+
+\textbf{解}：
+波长为
+\begin{equation*}
+    \lambda=\frac{u}{\nu}=\frac{400}{100}=4\ \mathrm{m}
+\end{equation*}
+相位差为
+\begin{equation*}
+    \Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi}{\lambda}(r_2-r_1)
+    =\frac{\pi}{2}-\frac{\pi}{2}(r_2-r_1)
+\end{equation*}
+
+（1）$S_1$ 左侧：$r_2-r_1=L=9\,\mathrm{m}$，$\Delta\varphi=\dfrac{\pi}{2}-\dfrac{\pi}{2}\times 9=-4\pi$，为 $2\pi$ 的整数倍，故 $S_1$ 左侧所有点振动加强。
+
+（2）$S_1$ 与 $S_2$ 之间：设到 $S_1$ 的距离为 $x$，则 $r_2-r_1=L-2x=9-2x$，
+\begin{equation*}
+    \Delta\varphi=\frac{\pi}{2}-\frac{\pi}{2}(9-2x)=-4\pi+\pi x
+\end{equation*}
+当 $x=0,2,4,6,8\,\mathrm{m}$ 时 $\Delta\varphi$ 为 $2\pi$ 整数倍，振动加强；当 $x=1,3,5,7,9\,\mathrm{m}$ 时 $\Delta\varphi$ 为 $\pi$ 的奇数倍，振动减弱。
+
+（3）$S_2$ 右侧：$r_2-r_1=-L=-9\,\mathrm{m}$，$\Delta\varphi=\dfrac{\pi}{2}+\dfrac{9\pi}{2}=5\pi$，为 $\pi$ 的奇数倍，故 $S_2$ 右侧所有点振动减弱。
+\end{example}
+
+\begin{definition}{驻波}{standing_wave}
+两列振幅相同、传播方向相反的相干简谐波叠加形成\textbf{驻波}。设
+\begin{equation*}
+    y_1=A\cos\left[2\pi\left(\frac{t}{T}-\frac{x}{\lambda}\right)\right], \qquad
+    y_2=A\cos\left[2\pi\left(\frac{t}{T}+\frac{x}{\lambda}\right)\right]
+\end{equation*}
+则
+\begin{equation}
+    y=y_1+y_2=2A\cos\left(\frac{2\pi x}{\lambda}\right)\cos\left(\frac{2\pi t}{T}\right)
+\end{equation}
+驻波中所有质元以相同的频率振动，但各点的振幅 $|2A\cos(2\pi x/\lambda)|$ 随位置变化。
+\end{definition}
+
+\begin{property}[驻波的波节与波腹]
+\begin{itemize}
+    \item \textbf{波节}：振幅为零的点，位置 $x=(2k+1)\dfrac{\lambda}{4}$；
+    \item \textbf{波腹}：振幅最大（$2A$）的点，位置 $x=k\dfrac{\lambda}{2}$；
+    \item 相邻波节（或相邻波腹）间距为 $\lambda/2$；
+    \item 相邻两段中的质元振动相位相反，同一段内各质元振动相位相同；
+    \item 驻波不传播能量，能量在相邻波节与波腹之间的 $\lambda/2$ 范围内往复转化。
+\end{itemize}
+\end{property}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.82,>=Stealth]
+    \draw[->] (-0.3,0) -- (7.2,0) node[right] {$x$};
+    \draw[->] (0,-2.0) -- (0,2.1) node[above] {$y$};
+    % 振幅包络
+    \draw[dashed,domain=0:6.4,samples=300] plot (\x,{1.5*cos(deg(pi*\x/1.6))});
+    \draw[dashed,domain=0:6.4,samples=300] plot (\x,{-1.5*cos(deg(pi*\x/1.6))});
+    % 某一时刻的波形
+    \draw[very thick,domain=0:6.4,samples=300] plot (\x,{1.5*0.62*cos(deg(pi*\x/1.6))});
+    % 波节（曲线与 x 轴的交点）
+    \foreach \x in {0.8,2.4,4.0,5.6} {
+        \fill (\x,0) circle (1.8pt);
+    }
+    % 波腹（包络的极值点）
+    \foreach \x in {0,1.6,3.2,4.8,6.4} {
+        \fill (\x,1.5) circle (1.3pt);
+    }
+\end{tikzpicture}
+\captionof{figure}{驻波的波形：实线为某一时刻的波形，虚线为振幅包络；波形与 $x$ 轴的交点（实心点）为波节，包络极值处为波腹，相邻波节间距为 $\lambda/2$}
+\end{minipage}
+\end{center}
+
+\begin{definition}{半波损失}{half_wave_loss}
+当波从波疏介质（波阻抗 $z=\rho u$ 较小）入射到波密介质（$z$ 较大）界面发生反射时，反射波在界面处产生 $\pi$ 的相位突变，相当于附加了 $\lambda/2$ 的波程，称为\textbf{半波损失}。此时界面处形成波节。反之，从波密介质射向波疏介质时无半波损失，界面处形成波腹。
+\end{definition}
+
+\begin{theorem}[弦的简正模式]
+两端固定的弦（长度为 $L$）上形成驻波时，两端必为波节，故
+\begin{equation}
+    L=n\frac{\lambda_n}{2}, \qquad \lambda_n=\frac{2L}{n}, \qquad \nu_n=\frac{u}{\lambda_n}=n\frac{u}{2L} \quad (n=1,2,3,\dots)
+\end{equation}
+$\nu_1=u/(2L)$ 称为基频，其余为谐频。弦线上实际存在的振动是这些简正模式的叠加。
+\end{theorem}
+
+\subsection{惠更斯原理与波的衍射}
+
+\begin{theorem}[惠更斯原理]
+波面上每一点都可视为发射子波的波源，在其后的任一时刻，这些子波波面的包迹就是该时刻的新波面。惠更斯原理可用来解释波的传播方向、衍射现象以及反射和折射定律。
+\end{theorem}
+
+\begin{property}[波的衍射]
+波在传播过程中遇到障碍物或小孔时，能绕过障碍物边缘继续传播的现象称为\textbf{衍射}。当障碍物或小孔的尺寸与波长相近（或更小）时，衍射现象明显；波长越长，衍射越明显，方向性越差。\emph{广播（长波）比电视（短波）更容易绕过障碍物。}
+\end{property}
+
+\begin{theorem}[反射定律与折射定律]
+由惠更斯原理可导出：
+\begin{equation}
+    i=i' \qquad (\text{反射角等于入射角})
+\end{equation}
+\begin{equation}
+    \frac{\sin i}{\sin r}=\frac{u_1}{u_2}=\frac{n_2}{n_1}
+\end{equation}
+其中 $u_1$、$u_2$ 分别为波在两种介质中的波速。折射定律表明，波进入波速较小的介质时折射角较小。
+\end{theorem}
+
+\subsection{多普勒效应}
+
+\begin{definition}{多普勒效应}{doppler}
+当波源或接收器相对于介质运动时，接收器接收到的频率与波源发出的频率不同的现象称为\textbf{多普勒效应}。设介质中波速为 $u$，波源频率为 $\nu$，接收器速度为 $v_o$，波源速度为 $v_s$，则接收频率为
+\begin{equation}
+    \nu'=\frac{u\pm v_o}{u\mp v_s}\nu
+\end{equation}
+符号规则：接收器向着波源运动时分子取“$+$”，背离时取“$-$”；波源向着接收器运动时分母取“$-$”，背离时取“$+$”。
+\end{definition}
+
+\begin{example}[多普勒效应]
+一警报器发射频率 $\nu=1000\,\mathrm{Hz}$ 的声波，以 $v_s=10\,\mathrm{m/s}$ 的速度远离观察者向固定目的物运动，空气中声速 $u=330\,\mathrm{m/s}$。求：（1）观察者直接听到的警报器声音频率；（2）观察者听到经目的物反射回来的声音频率；（3）拍频。
+
+\textbf{解}：
+（1）波源背离静止观察者：
+\begin{equation*}
+    \nu_1'=\frac{u}{u+v_s}\nu=\frac{330}{330+10}\times 1000\approx 970.6\ \mathrm{Hz}
+\end{equation*}
+
+（2）目的物接收到的频率（波源靠近静止目的物）：
+\begin{equation*}
+    \nu_2'=\frac{u}{u-v_s}\nu=\frac{330}{330-10}\times 1000\approx 1031.3\ \mathrm{Hz}
+\end{equation*}
+目的物反射频率等于其接收频率；观察者与目的物均静止，故反射声频率为 $1031.3\,\mathrm{Hz}$。
+
+（3）拍频：
+\begin{equation*}
+    \nu_{\text{拍}}=\nu_2'-\nu_1'\approx 60.7\ \mathrm{Hz}
+\end{equation*}
+\end{example}
+
+\clearpage
+\setcounter{section}{5}
+\section{几何光学}
+
+光学研究光的传播以及光与物质相互作用的规律，通常分为几何光学、波动光学和量子光学三部分。几何光学以光的直线传播等基本实验定律为基础，用几何方法研究光的传播和成像问题，是光学仪器设计的理论基础。本章讨论平面与球面反射、折射以及薄透镜的成像规律。
+
+\subsection{几何光学的基本定律}
+
+\begin{definition}{光的直线传播定律}{rectilinear_propagation}
+光在各向同性的均匀介质中沿直线传播。当光的衍射现象不明显（障碍物尺寸远大于波长）时，该定律成立。几何光学中的\textbf{光线}是表示光传播方向的几何线。
+\end{definition}
+
+\begin{theorem}[光的反射定律]
+光在两种介质分界面上发生反射时，反射光线位于入射面内，与入射光线分居法线两侧，且反射角等于入射角：
+\begin{equation}
+    i=i'
+\end{equation}
+界面光滑时发生\textbf{镜面反射}，界面粗糙时发生\textbf{漫反射}。无论镜面反射还是漫反射，每条光线都遵守反射定律。
+\end{theorem}
+
+\begin{theorem}[光的折射定律]
+折射光线位于入射面内，与入射光线分居法线两侧，入射角 $i$ 与折射角 $r$ 满足
+\begin{equation}
+    \frac{\sin i}{\sin r}=n_{21}
+\end{equation}
+$n_{21}$ 称为第二种介质对第一种介质的\textbf{相对折射率}。由于 $n_{21}=v_1/v_2=n_2/n_1$，折射定律常写成
+\begin{equation}
+    n_1\sin i=n_2\sin r
+\end{equation}
+\end{theorem}
+
+\begin{definition}{绝对折射率}{refractive_index}
+介质相对于真空的折射率称为\textbf{绝对折射率}：
+\begin{equation}
+    n=\frac{c}{v}
+\end{equation}
+其中 $c\approx 3.0\times 10^8\,\mathrm{m/s}$ 为真空中的光速，$v$ 为光在该介质中的速度。光在折射率为 $n$ 的介质中的波长为
+\begin{equation}
+    \lambda_n=\frac{\lambda}{n}
+\end{equation}
+$\lambda$ 为真空中的波长。常用介质的折射率：空气 $1.0003$、水 $1.33$、酒精 $1.36$、玻璃 $1.50\sim 1.75$、金刚石 $2.42$。
+\end{definition}
+
+\begin{theorem}[光路可逆原理]
+光线沿反射或折射光线的反方向入射时，相应的反射光或折射光将沿原来的入射光方向传播，即光路是可逆的。
+\end{theorem}
+
+\begin{definition}{全反射与临界角}{total_reflection}
+当光从光密介质（$n_1$）射向光疏介质（$n_2<n_1$）时，折射角大于入射角。当折射角等于 $90^\circ$ 时的入射角称为\textbf{临界角} $i_c$：
+\begin{equation}
+    \sin i_c=\frac{n_2}{n_1}
+\end{equation}
+当入射角 $i>i_c$ 时，折射光消失，入射光的能量全部反射回原介质，这种现象称为\textbf{全反射}。
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    \draw[thick] (-3.2,0) -- (3.5,0);
+    \draw[dashed] (0,-1.7) -- (0,1.6);
+    \draw[->,thick] (-2.2,-1.5) -- (0,0);
+    \draw[->,thick] (0,0) -- (2.2,-1.5);
+    \draw[->,very thick] (0,0) -- (3.3,0);
+    \draw[->] (0,-0.8) arc (-90:-146:0.8);
+    \node at (-0.92,-0.66) {$i_c$};
+    \draw[->] (0,-0.8) arc (-90:-34:0.8);
+    \node at (0.92,-0.66) {$i_c$};
+    \node[left] at (-3.25,0.2) {$n_2$};
+    \node[left] at (-3.25,-0.2) {$n_1$};
+    \node[right] at (0.85,0.62) {\small $n_1>n_2$};
+    \node[right] at (1.35,-0.34) {\small 临界折射光};
+\end{tikzpicture}
+\captionof{figure}{全反射与临界角}
+\end{center}
+
+\subsection{平面反射与平面折射成像}
+
+\begin{theorem}[平面镜成像]
+点光源 $S$ 发出的光线经平面镜反射后，反射光线的反向延长线交于一点 $S'$，$S'$ 即为 $S$ 的虚像。由几何关系可知像与物关于镜面对称：
+\begin{equation}
+    p'=-p, \qquad m=+1
+\end{equation}
+（按“实正虚负”约定，像在镜后，像距为负。）平面镜成等大、正立的虚像；物与像对称于镜面。
+\end{theorem}
+
+\begin{theorem}[平面折射与视深]
+光从折射率为 $n_1$ 的介质射入折射率为 $n_2$ 的介质，傍轴观察时，物点 $S$ 的像点 $S'$ 到界面的距离（视深）为
+\begin{equation}
+    S'N=\frac{n_2}{n_1}SN
+\end{equation}
+即
+\begin{equation}
+    p'=\frac{n_2}{n_1}p
+\end{equation}
+当从空气观察水中物体时（$n_2=1$，$n_1=n$），视深为实际深度的 $1/n$。
+\end{theorem}
+
+\begin{remark}[像散]
+平面折射时，不同入射角的折射线反向延长线并不交于同一点，因此平面折射所成的像不具有同心性，这一现象称为\textbf{像散}。上述视深公式只适用于傍轴（小角度）观察。
+\end{remark}
+
+\subsection{球面反射成像}
+
+\begin{definition}{球面镜的顶点、曲率中心与主光轴}{spherical_mirror}
+球面镜的反射面是球面的一部分。球面顶点 $O$ 与曲率中心 $C$ 的连线称为\textbf{主光轴}。凹面镜的反射面凹向入射光，凸面镜的反射面凸向入射光。
+\end{definition}
+
+\begin{theorem}[球面反射的物像公式]
+在傍轴条件下（入射光线与主光轴夹角很小），球面镜成像满足
+\begin{equation}
+    \frac{1}{p}+\frac{1}{p'}=\frac{2}{R}
+\end{equation}
+其中 $p$ 为物距，$p'$ 为像距，$R$ 为曲率半径。焦距 $f=R/2$，故
+\begin{equation}
+    \frac{1}{p}+\frac{1}{p'}=\frac{1}{f}
+\end{equation}
+\end{theorem}
+
+\begin{definition}{球面镜的符号法则}{mirror_sign}
+采用“\textbf{实正虚负}”约定：
+\begin{itemize}
+    \item 物点在镜前（实物）时 $p>0$，物点在镜后（虚物）时 $p<0$；
+    \item 像点在镜前（实像）时 $p'>0$，像点在镜后（虚像）时 $p'<0$；
+    \item 凹面镜 $R>0$，$f>0$（实焦点）；凸面镜 $R<0$，$f<0$（虚焦点）。
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[球面镜的横向放大率]
+设物高为 $y$、像高为 $y'$，则横向放大率
+\begin{equation}
+    m=\frac{y'}{y}=-\frac{p'}{p}
+\end{equation}
+$m<0$ 表示倒立像，$m>0$ 表示正立像；$|m|>1$ 为放大，$|m|<1$ 为缩小。
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    % 主光轴
+    \draw[->] (-0.9,0) -- (4.4,0) node[right] {主光轴};
+    % 凹面镜（顶点 O 在 x=3，曲率中心 C 在物方）
+    \draw[thick] (1,0) ++(28:2) arc (28:-28:2);
+    % 物
+    \draw[->,very thick] (0.5,0) -- (0.5,0.5);
+    \node[above] at (0.5,0.55) {$Q$};
+    \node[below] at (0.5,-0.14) {$P$};
+    % 像
+    \draw[->,very thick] (1.333,0) -- (1.333,-0.333);
+    \node[below right] at (1.36,-0.36) {$Q'$};
+    % 特征光线：平行于主轴的光反射后过焦点；射向顶点的光按反射定律返回
+    \draw[-{Stealth},thick] (0.5,0.5) -- (2.936,0.5);
+    \draw[-{Stealth},thick] (2.936,0.5) -- (1.333,-0.333);
+    \draw[-{Stealth},thick] (0.5,0.5) -- (3,0);
+    \draw[-{Stealth},thick] (3,0) -- (1.333,-0.333);
+    % 焦点、曲率中心、顶点
+    \fill (2.0,0) circle (1.4pt) node[below] {$F$};
+    \fill (1.0,0) circle (1.4pt) node[below] {$C$};
+    \node[below left] at (3.02,-0.04) {$O$};
+\end{tikzpicture}
+\captionof{figure}{凹面镜成像：物 $PQ$ 在焦点之外，成倒立、缩小的实像 $Q'$（$F$ 为焦点，$C$ 为曲率中心，$O$ 为顶点）}
+\end{minipage}
+\end{center}
+
+\begin{property}[球面镜成像规律]
+对凹面镜（$f>0$）：\par\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lll}
+\toprule
+\textbf{物距} & \textbf{像的性质} & \textbf{像距} \\
+\midrule
+$p>2f$ & 倒立、缩小、实像 & $f<p'<2f$ \\
+$p=2f$ & 倒立、等大、实像 & $p'=2f$ \\
+$f<p<2f$ & 倒立、放大、实像 & $p'>2f$ \\
+$p=f$ & 不成像（像在无穷远） & --- \\
+$p<f$ & 正立、放大、虚像 & $p'<0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+凸面镜对任何实物均成正立、缩小的虚像。
+\end{property}
+
+\begin{example}[凹面镜成像]
+一凹面镜的曲率半径 $R=0.12\,\mathrm{m}$，物体位于镜顶前 $p=0.04\,\mathrm{m}$ 处。求像的位置和横向放大率。
+
+\textbf{解}：
+由球面反射公式
+\begin{equation*}
+    \frac{1}{p'}=\frac{2}{R}-\frac{1}{p}=\frac{2}{0.12}-\frac{1}{0.04}
+    =16.67-25=-8.33\ \mathrm{m^{-1}}
+\end{equation*}
+得
+\begin{equation*}
+    p'=-0.12\ \mathrm{m}
+\end{equation*}
+像距为负，表示像在镜后，为虚像。横向放大率
+\begin{equation*}
+    m=-\frac{p'}{p}=-\frac{-0.12}{0.04}=3
+\end{equation*}
+$m>0$，成正立、放大的虚像。此时物距 $p=0.04\,\mathrm{m}<f=0.06\,\mathrm{m}$。
+\end{example}
+
+\subsection{球面折射成像}
+
+\begin{theorem}[球面折射的物像公式]
+光从折射率为 $n_1$ 的介质经曲率半径为 $R$ 的球面折射进入折射率为 $n_2$ 的介质，傍轴条件下有
+\begin{equation}
+    \frac{n_1}{p}+\frac{n_2}{p'}=\frac{n_2-n_1}{R}
+\end{equation}
+球面折射的横向放大率为
+\begin{equation}
+    m=\frac{y'}{y}=-\frac{n_1p'}{n_2p}
+\end{equation}
+\end{theorem}
+
+\begin{definition}{球面折射的符号法则}{refraction_sign}
+仍采用“实正虚负”约定，并规定：
+\begin{itemize}
+    \item 当物体面对\textbf{凸面}时，曲率半径 $R$ 取正；面对\textbf{凹面}时 $R$ 取负；
+    \item 物距 $p$、像距 $p'$ 实物为正、虚物为负，实像为正、虚像为负。
+\end{itemize}
+当 $R\to\infty$ 时，折射面退化为平面，公式给出 $p'=\dfrac{n_2}{n_1}p$，与平面折射的视深公式一致。
+\end{definition}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+    % 主光轴
+    \draw[->] (-4.9,0) -- (7.1,0) node[right] {主光轴};
+    % 球面：顶点 O 在原点，曲率中心 C 在折射介质一侧
+    \draw[thick] (1,0) ++(125:1) arc (125:235:1);
+    \fill (1,0) circle (1.3pt) node[below] {$C$};
+    \node[below left] at (-0.02,-0.05) {$O$};
+    % 物与像
+    \draw[->,very thick] (-4,0) -- (-4,0.6);
+    \node[above] at (-4,0.66) {$Q$};
+    \node[below] at (-4,-0.1) {$P$};
+    \draw[->,very thick] (6,0) -- (6,-0.6);
+    \node[below] at (6,-0.68) {$Q'$};
+    % 入射光与折射光
+    \draw[-{Stealth},thick] (-4,0.6) -- (0.2,0.6);
+    \draw[-{Stealth},thick] (0.2,0.6) -- (6,-0.6);
+    \draw[-{Stealth},thick] (-4,0.6) -- (0,0);
+    \draw[-{Stealth},thick] (0,0) -- (6,-0.6);
+    % 两种介质
+    \node at (-3.2,0.98) {$n_1$};
+    \node at (4.2,0.98) {$n_2$};
+\end{tikzpicture}
+\captionof{figure}{球面折射成像：顶点 $O$、曲率中心 $C$；物 $PQ$ 经球面折射在 $P'$ 处成倒立的实像 $Q'$（$P'$ 为轴上像点）}
+\end{minipage}
+\end{center}
+
+\begin{example}[玻璃球的两次折射成像]
+点光源 $P$ 位于一玻璃球球心左侧 $25\,\mathrm{cm}$ 处。玻璃球半径 $R=10\,\mathrm{cm}$，折射率 $n=1.5$，空气折射率近似为 $1$。求最终像点的位置。
+
+\textbf{解}：
+\textbf{第一次折射}（空气 $\to$ 玻璃）：物到左球面的距离
+\begin{equation*}
+    p_1=25-10=15\ \mathrm{cm}
+\end{equation*}
+左球面对入射光为凸面，$R_1=+10\,\mathrm{cm}$，$n_1=1$，$n_2=1.5$。由
+\begin{equation*}
+    \frac{1}{p_1}+\frac{1.5}{p_1'}=\frac{1.5-1}{10}
+\end{equation*}
+解得
+\begin{equation*}
+    p_1'=-90\ \mathrm{cm}
+\end{equation*}
+即在左球面左侧 $90\,\mathrm{cm}$ 处成虚像 $P_1'$。
+
+\textbf{第二次折射}（玻璃 $\to$ 空气）：$P_1'$ 作为右球面的实物，物距
+\begin{equation*}
+    p_2=90+2R=90+20=110\ \mathrm{cm}
+\end{equation*}
+右球面对入射光为凹面，$R_2=-10\,\mathrm{cm}$；此时 $n_1=1.5$（玻璃），$n_2=1$（空气）：
+\begin{equation*}
+    \frac{1.5}{p_2}+\frac{1}{p_2'}=\frac{1-1.5}{-10}
+\end{equation*}
+解得
+\begin{equation*}
+    p_2'=27.5\ \mathrm{cm}
+\end{equation*}
+最终像在右球面右侧 $27.5\,\mathrm{cm}$ 处，为实像。
+\end{example}
+
+\subsection{薄透镜成像}
+
+\begin{definition}{薄透镜}{thin_lens}
+两个折射面中心靠得很近的透镜称为\textbf{薄透镜}。中间厚、边缘薄的为\textbf{凸透镜}（会聚透镜）；中间薄、边缘厚的为\textbf{凹透镜}（发散透镜）。
+\end{definition}
+
+\begin{theorem}[薄透镜的物像公式]
+设透镜材料折射率为 $n_2$，两侧介质折射率为 $n_1$，两球面曲率半径分别为 $R_1$、$R_2$，则
+\begin{equation}
+    \frac{1}{p}+\frac{1}{p'}=\frac{n_2-n_1}{n_1}\left(\frac{1}{R_1}-\frac{1}{R_2}\right)
+\end{equation}
+透镜置于空气中（$n_1=1$，$n_2=n$）时
+\begin{equation}
+    \frac{1}{p}+\frac{1}{p'}=(n-1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right)=\frac{1}{f}
+\end{equation}
+其中 $f$ 为焦距。$\left(\dfrac{1}{R_1}-\dfrac{1}{R_2}\right)>0$ 对应凸透镜（$f>0$），小于零对应凹透镜（$f<0$）。
+\end{theorem}
+
+\begin{theorem}[薄透镜的横向放大率与光焦度]
+横向放大率
+\begin{equation}
+    m=\frac{y'}{y}=-\frac{p'}{p}
+\end{equation}
+透镜的光焦度为
+\begin{equation}
+    \Phi=\frac{1}{f}
+\end{equation}
+单位为屈光度（$\mathrm{D}$），$1\,\mathrm{D}=1\,\mathrm{m^{-1}}$。
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    % 主光轴
+    \draw[->] (-3.7,0) -- (3.7,0) node[right] {主光轴};
+    % 薄透镜（双凸）
+    \fill[gray!12] (0,1.5) .. controls (0.55,1.0) and (0.55,-1.0) .. (0,-1.5)
+        .. controls (-0.55,-1.0) and (-0.55,1.0) .. (0,1.5);
+    \draw[thick] (0,1.5) .. controls (0.55,1.0) and (0.55,-1.0) .. (0,-1.5)
+        .. controls (-0.55,-1.0) and (-0.55,1.0) .. (0,1.5);
+    % 物与像
+    \draw[->,very thick] (-2.4,0) -- (-2.4,1.2);
+    \node[above] at (-2.4,1.26) {$Q$};
+    \node[below] at (-2.4,-0.12) {$P$};
+    \draw[->,very thick] (2.4,0) -- (2.4,-1.2);
+    \node[below] at (2.4,-1.3) {$Q'$};
+    % 三条特征光线
+    \draw[-{Stealth},thick] (-2.4,1.2) -- (0.06,1.2);
+    \draw[-{Stealth},thick] (0.06,1.2) -- (2.4,-1.2);
+    \draw[-{Stealth},thick] (-2.4,1.2) -- (0,0);
+    \draw[-{Stealth},thick] (0,0) -- (2.4,-1.2);
+    \draw[-{Stealth},thick] (-2.4,1.2) -- (-1.2,0) -- (0.06,-1.2);
+    \draw[-{Stealth},thick] (0.06,-1.2) -- (2.4,-1.2);
+    % 两侧焦点
+    \fill (-1.2,0) circle (1.4pt) node[below left] {$F$};
+    \fill (1.2,0) circle (1.4pt) node[below right] {$F'$};
+\end{tikzpicture}
+\captionof{figure}{凸透镜成像（物在二倍焦距处，成倒立、等大的实像）}
+\end{minipage}
+\end{center}
+
+\begin{property}[凸透镜成像规律]
+凸透镜的成像规律如下：\par\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lll}
+\toprule
+\textbf{物距} & \textbf{像的性质} & \textbf{像距} \\
+\midrule
+$p>2f$ & 倒立、缩小、实像 & $f<p'<2f$ \\
+$p=2f$ & 倒立、等大、实像 & $p'=2f$ \\
+$f<p<2f$ & 倒立、放大、实像 & $p'>2f$ \\
+$p=f$ & 不成像（像在无穷远） & --- \\
+$p<f$ & 正立、放大、虚像 & $p'<0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+凹透镜对实物总成正立、缩小的虚像。
+\end{property}
+
+\begin{example}[两个薄透镜的组合]
+焦距均为 $12\,\mathrm{cm}$ 的一块会聚透镜和一块发散透镜相距 $9\,\mathrm{cm}$。将高 $2.5\,\mathrm{cm}$ 的物体放在会聚透镜外侧 $20\,\mathrm{cm}$ 处，两透镜主光轴重合。求最终像的位置、高度和性质。
+
+\textbf{解}：
+（1）对会聚透镜（$f_1=12\,\mathrm{cm}$，$p_1=20\,\mathrm{cm}$）：
+\begin{equation*}
+    \frac{1}{p_1'}=\frac{1}{12}-\frac{1}{20}\Rightarrow p_1'=30\ \mathrm{cm}
+\end{equation*}
+该像位于发散透镜右侧 $30-9=21\,\mathrm{cm}$ 处，对发散透镜为虚物：
+\begin{equation*}
+    p_2=-21\ \mathrm{cm}, \qquad f_2=-12\ \mathrm{cm}
+\end{equation*}
+\begin{equation*}
+    \frac{1}{p_2'}=\frac{1}{-12}-\frac{1}{-21}\Rightarrow p_2'=-28\ \mathrm{cm}
+\end{equation*}
+最终像在发散透镜左侧 $28\,\mathrm{cm}$ 处，为虚像。
+
+（2）各级放大率
+\begin{equation*}
+    m_1=-\frac{p_1'}{p_1}=-1.5, \qquad m_2=-\frac{p_2'}{p_2}=-\frac{4}{3}
+\end{equation*}
+\begin{equation*}
+    m=m_1m_2=2, \qquad y'=my=2\times 2.5=5.0\ \mathrm{cm}
+\end{equation*}
+
+（3）$m>0$、$p_2'<0$，故最终成正立、放大的虚像。
+\end{example}
+
+\begin{remark}[薄透镜作图法]
+薄透镜成像可用三条特殊光线作图：
+\begin{enumerate}
+    \item 平行于主光轴的入射光线，经凸透镜折射后过焦点；经凹透镜折射后反向延长线过焦点；
+    \item 过焦点（或其延长线过焦点）的入射光线，折射后平行于主光轴；
+    \item 过透镜中心的光线，折射后方向不变。
+\end{enumerate}
+与主光轴有夹角的平行光，经透镜后会聚于焦面上一点（副光轴与焦面的交点）。
+\end{remark}
+
+\clearpage
+\setcounter{section}{6}
+\section{波动光学}
+
+波动光学研究光的电磁本性及干涉、衍射、偏振等现象。光是一种电磁波，能引起视觉和光化学作用的主要是电场矢量 $\bm{E}$，故把 $\bm{E}$ 称为\textbf{光矢量}，其振动称为光振动。本章讨论光的干涉、衍射和偏振的基本规律。
+
+\subsection{光的相干性与光程}
+
+\begin{definition}{普通光源的发光特点}{light_source}
+普通光源的发光单元是分子或原子。处于激发态的原子自发跃迁到低能态时发出一个有限长的光波列，波列长度为
+\begin{equation}
+    L=c\Delta t
+\end{equation}
+原子发光具有\textbf{间歇性}（平均发光时间约 $10^{-8}\,\mathrm{s}$）和\textbf{随机性}（各波列的振动方向、初相互不相同）。因此两个独立光源或同一光源不同部分发出的光不能产生稳定的干涉。
+\end{definition}
+
+\begin{definition}{相干光与相干条件}{coherent_light}
+两束光满足以下条件时称为\textbf{相干光}，叠加后能产生稳定的干涉图样：
+\begin{enumerate}
+    \item 振动方向相同；
+    \item 频率相同；
+    \item 相位差恒定。
+\end{enumerate}
+获得相干光的常用方法有\textbf{分波阵面法}（如杨氏双缝）和\textbf{分振幅法}（如薄膜干涉）。激光具有很好的相干性和单色性。
+\end{definition}
+
+\begin{definition}{光程}{optical_path}
+光在折射率为 $n$ 的介质中传播几何路程 $r$ 所需的时间为 $r/v$，同一时间内光在真空中传播的路程为 $nr$。定义
+\begin{equation}
+    l=nr
+\end{equation}
+为光在介质中传播的\textbf{光程}。引入光程后，可用真空波长 $\lambda$ 统一计算不同介质中光的相位差。
+\end{definition}
+
+\begin{theorem}[光程差与干涉的明暗条件]
+两束相干光分别经过折射率为 $n_1$、$n_2$ 的介质，几何路程为 $r_1$、$r_2$，则光程差为
+\begin{equation}
+    \delta=n_2r_2-n_1r_1
+\end{equation}
+相应的相位差为
+\begin{equation}
+    \Delta\varphi=\frac{2\pi}{\lambda}\delta
+\end{equation}
+其中 $\lambda$ 为真空中的波长。干涉条件为
+\begin{equation}
+    \delta=\pm k\lambda \quad \text{明纹}; \qquad
+    \delta=\pm\left(k+\frac{1}{2}\right)\lambda \quad \text{暗纹}
+\end{equation}
+\end{theorem}
+
+\begin{definition}{半波损失（光）}{half_wave_loss_light}
+当光从光疏介质（$n$ 较小）射向光密介质（$n$ 较大）并在界面反射时，反射光产生 $\pi$ 的相位突变，相当于附加 $\lambda/2$ 的光程，称为\textbf{半波损失}。当光从光密介质射向光疏介质时，反射光无半波损失。透射光始终无半波损失。
+\end{definition}
+
+\subsection{双缝干涉}
+
+\begin{theorem}[杨氏双缝干涉]
+两缝间距为 $d$，缝到屏的距离为 $D$（$D\gg d$），以中央对称点为原点，屏上坐标为 $x$ 处的光程差为
+\begin{equation}
+    \delta=r_2-r_1\approx d\sin\theta\approx\frac{xd}{D}
+\end{equation}
+明纹和暗纹的位置分别为
+\begin{equation}
+    x=\pm k\frac{\lambda D}{d} \quad (k=0,1,2,\dots) \qquad \text{明纹}
+\end{equation}
+\begin{equation}
+    x=\pm\left(k+\frac{1}{2}\right)\frac{\lambda D}{d} \quad (k=0,1,2,\dots) \qquad \text{暗纹}
+\end{equation}
+相邻明纹（或暗纹）的间距为
+\begin{equation}
+    \Delta x=\frac{\lambda D}{d}
+\end{equation}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    % 双缝挡板（两条狭缝）
+    \draw[line width=1.6pt] (0,2.3) -- (0,0.42);
+    \draw[line width=1.6pt] (0,0.18) -- (0,-0.18);
+    \draw[line width=1.6pt] (0,-0.42) -- (0,-2.3);
+    % 入射平行光
+    \draw[->,thick] (-1.7,1.3) -- (-0.12,1.3);
+    \draw[->,thick] (-1.7,-1.3) -- (-0.12,-1.3);
+    % 观察屏
+    \draw[thick] (4.2,-2.3) -- (4.2,2.5);
+    \node[right] at (4.2,2.35) {\small 屏};
+    % 由两缝发出的衍射光
+    \draw[->,thick] (0,0.3) -- (4.2,1.5);
+    \draw[->,thick] (0,-0.3) -- (4.2,1.5);
+    \fill (4.2,1.5) circle (1.6pt);
+    \node[above right] at (4.2,1.5) {$P$};
+    % 中心轴与屏距
+    \draw[dashed] (-0.15,0) -- (4.2,0);
+    \node[below] at (2.1,0.02) {$D$};
+    % 缝距 d
+    \draw[<->] (-0.95,-0.3) -- (-0.95,0.3);
+    \node[left] at (-1.0,0) {$d$};
+    \draw[dashed,very thin] (-0.95,0.3) -- (-0.06,0.3);
+    \draw[dashed,very thin] (-0.95,-0.3) -- (-0.06,-0.3);
+    % 缝与光程标注
+    \node[left] at (-0.06,0.5) {\small $S_1$};
+    \node[left] at (-0.06,-0.5) {\small $S_2$};
+    \node at (1.5,1.0) {$r_1$};
+    \node at (1.5,0.12) {$r_2$};
+\end{tikzpicture}
+\captionof{figure}{杨氏双缝干涉的光路}
+\end{center}
+
+\begin{property}[双缝干涉条纹的特点]
+\begin{itemize}
+    \item 以中央零级明纹为中心，明暗相间、相互平行、等间距分布；
+    \item 条纹间距 $\Delta x=\lambda D/d$，与波长成正比、与缝距成反比；
+    \item 白光入射时，各波长条纹除中央零级重合外彼此错开，形成彩色条纹，紫光在内、红光在外。
+\end{itemize}
+\end{property}
+
+\begin{example}[一条缝上加薄膜]
+双缝间距 $d=0.20\,\mathrm{mm}$，屏距 $D=0.50\,\mathrm{m}$，入射光波长 $\lambda=600\,\mathrm{nm}$。在一条缝上覆盖厚度 $e=1.8\times10^{-3}\,\mathrm{mm}$、折射率 $n=1.50$ 的薄膜。求：（1）零级明纹的位置；（2）屏幕中心 $O$ 点是明纹还是暗纹；（3）相邻明纹的间距。
+
+\textbf{解}：
+覆盖薄膜后，两光束的光程差为
+\begin{equation*}
+    \delta'=r_2-r_1-e(n-1)
+\end{equation*}
+（1）零级明纹满足 $\delta'=0$，且 $r_2-r_1=xd/D$，故
+\begin{equation*}
+    x_0=\frac{D}{d}e(n-1)
+    =\frac{0.50}{0.20\times10^{-3}}\times 1.8\times10^{-6}\times 0.50
+    =2.25\times10^{-3}\ \mathrm{m}=2.25\ \mathrm{mm}
+\end{equation*}
+
+（2）在 $O$ 点 $r_2-r_1=0$，
+\begin{equation*}
+    \delta'=-e(n-1)=-1.8\times10^{-6}\times 0.50=-9.0\times10^{-7}\ \mathrm{m}
+    =-1.5\lambda
+\end{equation*}
+为半波长的奇数倍，故 $O$ 点为暗纹。
+
+（3）附加光程差 $e(n-1)$ 与 $x$ 无关，故条纹间距不变：
+\begin{equation*}
+    \Delta x=\frac{\lambda D}{d}
+    =\frac{600\times10^{-9}\times 0.50}{0.20\times10^{-3}}
+    =1.5\times10^{-3}\ \mathrm{m}=1.5\ \mathrm{mm}
+\end{equation*}
+\end{example}
+
+\subsection{薄膜干涉}
+
+\begin{theorem}[等厚干涉的光程差与明暗条件]
+厚度为 $d$、折射率为 $n$ 的薄膜，用平行光垂直照射。若薄膜上下两表面的反射中\textbf{只有一处}发生半波损失，则反射光的光程差为
+\begin{equation}
+    \delta=2nd+\frac{\lambda}{2}
+\end{equation}
+明暗条件为
+\begin{equation}
+    \delta=2nd+\frac{\lambda}{2}=
+    \begin{cases}
+        k\lambda, & k=1,2,3,\dots \quad \text{明纹}\\[1mm]
+        (2k+1)\dfrac{\lambda}{2}, & k=0,1,2,\dots \quad \text{暗纹}
+    \end{cases}
+\end{equation}
+对应的薄膜厚度为
+\begin{equation}
+    d=
+    \begin{cases}
+        \dfrac{(2k-1)\lambda}{4n}, & k=1,2,3,\dots \quad \text{明纹}\\[2mm]
+        \dfrac{k\lambda}{2n}, & k=0,1,2,\dots \quad \text{暗纹}
+    \end{cases}
+\end{equation}
+厚度相同处光程差相同、干涉级相同，因此条纹的形状由厚度相同的点的轨迹决定，称为\textbf{等厚干涉}。
+\end{theorem}
+
+\begin{remark}[半波损失的判断]
+判断反射光程差是否附加 $\lambda/2$，只需比较薄膜上下两界面反射时的半波损失情况：
+\begin{itemize}
+    \item 上界面为光疏到光密、下界面为光密到光疏（如空气中的肥皂膜）：只有一处损失，附加 $\lambda/2$；
+    \item 两界面均为光疏到光密（如 $n_{\text{油}}<n_{\text{玻璃}}$ 的油膜、玻璃上的 MgF$_2$ 膜）：两处均有损失，相互抵消，不附加 $\lambda/2$。
+\end{itemize}
+透射光与反射光的干涉条纹互补。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+    \fill[gray!10] (-3,-1) rectangle (3,0);
+    \draw[thick] (-3,0) -- (3,0);
+    \draw[thick] (-3,-1) -- (3,-1);
+    \draw[->,thick] (-2.4,1.6) -- (-0.9,0);
+    \draw[->,thick] (-0.9,0) -- (0.7,1.4);
+    \draw[->,thick] (-0.9,0) -- (0.2,-1);
+    \draw[->,thick] (0.2,-1) -- (1.3,0);
+    \draw[->,thick] (1.3,0) -- (2.4,1.1);
+    \node at (2.8,0.35) {$n_1$};
+    \node at (2.8,-0.55) {$n_2$};
+    \draw[<->] (-2.7,-1) -- (-2.7,0);
+    \node[left] at (-2.75,-0.5) {$d$};
+    \node[above] at (0.3,1.35) {$1$};
+    \node[above] at (2.0,1.05) {$2$};
+\end{tikzpicture}
+\captionof{figure}{薄膜干涉：反射光 1、2 的光程差由膜厚决定}
+\end{center}
+
+\begin{example}[增透膜]
+在折射率 $n_3=1.50$ 的玻璃表面镀一层厚度均匀、折射率 $n_2=1.33$ 的 MgF$_2$ 薄膜。以波长 $\lambda=550\,\mathrm{nm}$ 的单色光垂直入射。（1）膜厚 $d$ 满足什么条件时反射光加强？（2）满足什么条件时透射光加强？
+
+\textbf{解}：
+空气、MgF$_2$、玻璃的折射率依次增大，两界面反射均有半波损失，故反射光的光程差为
+\begin{equation*}
+    \delta_{\text{反}}=2n_2d
+\end{equation*}
+（1）反射光加强：
+\begin{equation*}
+    2n_2d=k\lambda \Rightarrow d=\frac{k\lambda}{2n_2}
+    =\frac{550}{2\times1.33}k\ \mathrm{nm}\approx 207k\ \mathrm{nm}
+\end{equation*}
+
+（2）透射光与反射光互补，透射光加强条件为
+\begin{equation*}
+    2n_2d-\frac{\lambda}{2}=k\lambda
+    \Rightarrow d=\left(k+\frac{1}{2}\right)\frac{\lambda}{2n_2}
+    \approx 207\left(k+\frac{1}{2}\right)\ \mathrm{nm}
+\end{equation*}
+取 $k=0$ 得最小增透膜厚约 $104\,\mathrm{nm}$。
+\end{example}
+
+\begin{definition}{劈尖干涉}{wedge_interference}
+两块平面玻璃之间形成夹角 $\theta$（$10^{-4}\sim10^{-5}\,\mathrm{rad}$）很小的空气劈尖。垂直入射时，厚度为 $d$ 处的光程差为
+\begin{equation}
+    \delta=2nd+\frac{\lambda}{2}
+\end{equation}
+（空气膜 $n\approx1$，下界面反射有半波损失。）条纹为平行于劈棱的等间距直条纹；劈棱处 $d=0$，为零级暗纹。相邻明（暗）纹的厚度差为
+\begin{equation}
+    \Delta d=\frac{\lambda}{2n}
+\end{equation}
+相邻条纹间距为
+\begin{equation}
+    \Delta l=\frac{\Delta d}{\sin\theta}\approx\frac{\lambda}{2n\theta}
+\end{equation}
+\end{definition}
+
+\begin{property}[劈尖干涉的应用]
+劈尖干涉可用于测量微小厚度、细丝直径、薄片厚度以及检验表面平整度。若条纹发生弯曲，可由弯曲方向判断表面是凸起还是凹下，凸起（或凹下）的最大高度为
+\begin{equation}
+    \Delta H=\frac{\lambda}{2n}\cdot\frac{b}{a}
+\end{equation}
+其中 $a$ 为正常条纹间距，$b$ 为条纹弯曲量。
+\end{property}
+
+\begin{example}[劈尖干涉]
+一玻璃劈尖的夹角 $\theta=1.5\times10^{-3}\,\mathrm{rad}$，末端厚度 $h=0.05\,\mathrm{mm}$，折射率 $n=1.50$。用波长 $\lambda=530\,\mathrm{nm}$ 的单色平行光垂直照射。求：（1）劈尖表面明条纹的数目；（2）条纹间距。
+
+\textbf{解}：
+（1）末端处厚度最大，干涉级最高。由明纹条件 $2nh+\lambda/2=k_{\max}\lambda$ 得
+\begin{equation*}
+    k_{\max}=\frac{2nh}{\lambda}+\frac{1}{2}
+    =\frac{2\times1.50\times0.05\times10^{-3}}{530\times10^{-9}}+\frac{1}{2}
+    \approx 283.5
+\end{equation*}
+故可观察到 $N=283$ 条明纹。
+
+（2）
+\begin{equation*}
+    \Delta l=\frac{\lambda}{2n\theta}
+    =\frac{530\times10^{-9}}{2\times1.50\times1.5\times10^{-3}}
+    \approx 1.18\times10^{-4}\ \mathrm{m}=0.118\ \mathrm{mm}
+\end{equation*}
+\end{example}
+
+\begin{definition}{牛顿环}{newton_rings}
+平凸透镜的凸面与平面玻璃之间形成空气薄膜，垂直入射时形成以接触点为中心的同心圆环，称为\textbf{牛顿环}。设透镜曲率半径为 $R$，距中心 $r$ 处的膜厚为
+\begin{equation}
+    d\approx\frac{r^2}{2R}
+\end{equation}
+光程差 $\delta=2nd+\lambda/2$，故明环和暗环的半径分别为
+\begin{equation}
+    r_{\text{明}}=\sqrt{\frac{(2k-1)R\lambda}{2n}} \quad (k=1,2,3,\dots)
+\end{equation}
+\begin{equation}
+    r_{\text{暗}}=\sqrt{\frac{kR\lambda}{n}} \quad (k=0,1,2,\dots)
+\end{equation}
+中心 $r=0$ 处为暗斑（零级暗纹）。条纹内疏外密，半径越大级次越高。
+\end{definition}
+
+\begin{property}[牛顿环的应用]
+由暗环半径公式可得
+\begin{equation}
+    r_{k+m}^2-r_k^2=m\frac{R\lambda}{n}
+\end{equation}
+测量第 $k$ 级与第 $k+m$ 级暗环的半径，即可求出透镜曲率半径 $R$ 或光波长 $\lambda$。牛顿环也用于检验透镜表面质量。
+\end{property}
+
+\begin{definition}{等倾干涉}{equal_inclination}
+厚度均匀的薄膜被点光源以不同入射角照射时，光程差随入射角变化：
+\begin{equation}
+    \delta=2d\sqrt{n_2^2-n_1^2\sin^2 i}+\frac{\lambda}{2}
+\end{equation}
+一定入射角对应同一级条纹，故称\textbf{等倾干涉}。条纹定域于无穷远（透镜焦平面上），形状为同心圆环；膜厚一定时，中央级次高、边缘级次低，条纹内疏外密。
+\end{definition}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llll}
+\toprule
+ & \textbf{等倾干涉} & \textbf{劈尖干涉} & \textbf{牛顿环} \\
+\midrule
+条纹形状 & 同心圆环 & 平行直条纹 & 同心圆环 \\
+级次分布 & 内高外低 & 随厚度增大而增大 & 内低外高，中心零级暗纹 \\
+条纹间距 & 内疏外密 & 等间距 $\lambda/(2n\theta)$ & 内疏外密 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{迈克尔逊干涉仪}
+
+\begin{definition}{迈克尔逊干涉仪}{michelson}
+迈克尔逊干涉仪利用分振幅法产生两束相干光。两束光分别经两面反射镜反射后重新汇合并发生干涉。等效于厚度为 $d$ 的空气薄膜，光程差为
+\begin{equation}
+    \delta=2d
+\end{equation}
+当反射镜 $M_2$ 平移 $\Delta d$ 时，若干涉条纹移过 $m$ 条，则
+\begin{equation}
+    \Delta d=m\frac{\lambda}{2}
+\end{equation}
+利用该关系可测量微小位移、薄膜厚度或折射率。迈克尔逊—莫雷实验是否定以太存在的著名实验，现代激光干涉引力波天文台（LIGO）也基于同一原理。
+\end{definition}
+
+\begin{example}[迈克尔逊干涉仪测膜厚]
+将折射率 $n=1.40$、厚度为 $t$ 的薄膜放入迈克尔逊干涉仪的一臂，观察到干涉条纹移动 $7.0$ 条。已知钠光波长 $\lambda=589.3\,\mathrm{nm}$，求薄膜厚度。
+
+\textbf{解}：
+插入薄膜使光程差改变
+\begin{equation*}
+    \Delta\delta=2(n-1)t=\Delta k\,\lambda
+\end{equation*}
+故
+\begin{equation*}
+    t=\frac{\Delta k\,\lambda}{2(n-1)}
+    =\frac{7\times589.3\times10^{-9}}{2\times(1.40-1)}
+    \approx 5.16\times10^{-6}\ \mathrm{m}=5.16\ \mu\mathrm{m}
+\end{equation*}
+\end{example}
+
+\subsection{光的衍射与惠更斯—菲涅耳原理}
+
+\begin{definition}{光的衍射}{diffraction}
+光在传播过程中遇到障碍物时，会偏离直线传播方向，绕过障碍物边缘，并在空间各点产生一定规律的光强分布，这种现象称为\textbf{光的衍射}。当障碍物或小孔的尺寸与光的波长相近时，衍射现象显著。
+\end{definition}
+
+\begin{property}[衍射的分类]
+\begin{itemize}
+    \item \textbf{菲涅耳衍射}：光源、障碍物与观察屏之间的距离为有限远；
+    \item \textbf{夫琅禾费衍射}：光源、障碍物与观察屏之间的距离均为无限远（可用透镜实现平行光入射和聚焦观察）。
+\end{itemize}
+\end{property}
+
+\begin{theorem}[惠更斯—菲涅耳原理]
+波面上每一点都可视为发射子波的波源，各子波在空间某点相遇时相干叠加，其振幅和相位由倾斜因子 $K(\phi)$ 描述。观察点 $P$ 的合振动为波面上所有子波在该点贡献的积分：
+\begin{equation}
+    E(P)=\int_S C\frac{K(\phi)}{r}\cos\left(\omega t-\frac{2\pi r}{\lambda}\right)\mathrm{d}S
+\end{equation}
+其中 $\phi$ 为子波传播方向与波面法线的夹角。$\phi=0$ 时 $K$ 最大，$\phi\ge90^\circ$ 时 $K=0$。衍射的实质是波面上无限多个子波的相干叠加。
+\end{theorem}
+
+\begin{remark}[干涉与衍射的联系]
+干涉和衍射本质都是波的相干叠加。干涉是有限个分立波源的叠加，衍射是波面上无限多个连续子波的叠加；实际现象中二者常同时存在。
+\end{remark}
+
+\subsection{单缝衍射}
+
+\begin{definition}{夫琅禾费单缝衍射}{single_slit}
+缝宽为 $b$ 的单缝在平行单色光垂直照射下，经透镜将衍射光聚焦到屏上。衍射角 $\varphi$ 方向的平行光经透镜汇聚于 $P$ 点，缝两端光线的最大光程差为
+\begin{equation}
+    \delta=b\sin\varphi
+\end{equation}
+\end{definition}
+
+\begin{theorem}[单缝衍射的明暗条件（半波带法）]
+将缝宽 $b$ 按 $\lambda/2$ 划分为若干半波带。相邻半波带发出的光在 $P$ 点两两相消：
+\begin{equation}
+    b\sin\varphi=\pm k\lambda \quad (k=1,2,3,\dots) \qquad \text{暗纹}
+\end{equation}
+\begin{equation}
+    b\sin\varphi=\pm\left(k+\frac{1}{2}\right)\lambda \quad (k=1,2,3,\dots) \qquad \text{明纹}
+\end{equation}
+$\varphi=0$ 处为零级明纹中心。$k$ 越大，半波带数越多，每个半波带面积越小，明纹光强越弱。
+\end{theorem}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    % 单缝 AB，缝宽 b
+    \draw[line width=1.8pt] (0,1.8) -- (0,-1.8);
+    \fill (0,1.8) circle (1.5pt) node[left] {$B$};
+    \fill (0,-1.8) circle (1.5pt) node[left] {$A$};
+    \draw[<->] (-0.6,1.8) -- (-0.6,-1.8);
+    \node[left] at (-0.68,0) {$b$};
+    % 两条衍射光线（与法线成 φ 角）
+    \draw[->,thick] (0,-1.8) -- (4.6,0.06);
+    \draw[->,thick] (0,1.8) -- (4.6,3.66);
+    % 法线与衍射角
+    \draw[dashed] (0,-1.8) -- (1.9,-1.8);
+    \draw[->] (1.35,-1.8) arc (0:22:1.35);
+    \node at (1.72,-1.6) {$\varphi$};
+    % 由 B 向 A 的衍射线作垂线
+    \draw[dashed] (0,1.8) -- (1.252,-1.294);
+\end{tikzpicture}
+\captionof{figure}{单缝衍射中缝两端光线的光程差：由 $B$ 向 $A$ 的衍射光线作垂线，两束光的光程差即为 $b\sin\varphi$}
+\end{minipage}
+\end{center}
+
+\begin{theorem}[单缝衍射的光强分布]
+由旋转矢量法可得屏上光强分布为
+\begin{equation}
+    I=I_0\left(\frac{\sin u}{u}\right)^2, \qquad u=\frac{\pi b\sin\varphi}{\lambda}
+\end{equation}
+其中 $I_0$ 为中央明纹中心的光强。中央明纹最亮，各次极大光强约为 $0.047I_0$、$0.0165I_0$、$0.0083I_0$，远小于中央明纹。
+\end{theorem}
+
+\begin{theorem}[单缝衍射条纹的宽度]
+第一级暗纹满足 $b\sin\varphi_1=\lambda$。傍轴条件下
+\begin{equation}
+    \varphi_1\approx\frac{\lambda}{b}
+\end{equation}
+中央明纹的角宽度和线宽度分别为
+\begin{equation}
+    \Delta\varphi_0=2\frac{\lambda}{b}, \qquad
+    \Delta x_0=2f\frac{\lambda}{b}
+\end{equation}
+其他各级明纹的宽度为
+\begin{equation}
+    \Delta\varphi_k=\frac{\lambda}{b}, \qquad \Delta x_k=f\frac{\lambda}{b}
+\end{equation}
+$f$ 为衍射透镜的焦距。缝宽越小，衍射越显著，中央明纹越宽（衍射反比定律）。
+\end{theorem}
+
+\begin{example}[单缝衍射]
+在夫琅禾费单缝衍射中，缝宽 $b=0.40\,\mathrm{mm}$，透镜焦距 $f=50\,\mathrm{cm}$。用含 $\lambda_1=600\,\mathrm{nm}$ 和 $\lambda_2$ 两种波长的光照射，发现 $\lambda_1$ 的第二级暗纹中心与 $\lambda_2$ 的第三级暗纹中心重合。求：（1）$\lambda_2$；（2）两波长第二级明纹中心的距离；（3）两波长零级明纹的宽度之比。
+
+\textbf{解}：
+（1）暗纹条件 $b\sin\varphi=k\lambda$，重合时
+\begin{equation*}
+    2\lambda_1=3\lambda_2 \Rightarrow \lambda_2=\frac{2}{3}\lambda_1=400\ \mathrm{nm}
+\end{equation*}
+
+（2）第二级明纹位置
+\begin{equation*}
+    x=(2k+1)\frac{f\lambda}{2b}
+\end{equation*}
+两波长第二级明纹中心的距离
+\begin{equation*}
+    \Delta x=5\frac{f(\lambda_1-\lambda_2)}{2b}
+    =5\times\frac{0.50\times 200\times10^{-9}}{2\times0.40\times10^{-3}}
+    =6.25\times10^{-4}\ \mathrm{m}=0.625\ \mathrm{mm}
+\end{equation*}
+
+（3）零级明纹宽度 $\Delta x_0=2f\lambda/b\propto\lambda$，故
+\begin{equation*}
+    \frac{\Delta x_{01}}{\Delta x_{02}}=\frac{\lambda_1}{\lambda_2}=\frac{3}{2}
+\end{equation*}
+\end{example}
+
+\subsection{圆孔衍射与光学仪器分辨本领}
+
+\begin{theorem}[圆孔夫琅禾费衍射]
+圆孔衍射图样中央是一个明亮的圆斑（\textbf{艾里斑}），集中了约 $84\%$ 的衍射光能，外围是明暗相间的同心圆环。艾里斑的半张角为
+\begin{equation}
+    \theta_1=1.22\frac{\lambda}{D}=0.61\frac{\lambda}{R}
+\end{equation}
+其中 $D=2R$ 为圆孔直径。当 $D\gg\lambda$ 时 $\theta_1\to0$，波动光学过渡为几何光学。因此几何光学是波动光学在衍射物尺寸远大于波长条件下的近似。
+\end{theorem}
+
+\begin{definition}{瑞利判据与分辨本领}{rayleigh}
+两个点光源的衍射图样中，一个中央最亮处恰好与另一个的第一级最暗处重合时，两光源刚好能被分辨，这一条件称为\textbf{瑞利判据}。光学仪器的最小分辨角为
+\begin{equation}
+    \theta_0=1.22\frac{\lambda}{D}
+\end{equation}
+分辨本领（分辨率）为
+\begin{equation}
+    M=\frac{1}{\theta_0}=\frac{D}{1.22\lambda}
+\end{equation}
+增大孔径 $D$ 或减小波长 $\lambda$ 均可提高分辨本领。望远镜受波长限制，主要靠增大物镜口径提高分辨率；电子显微镜则利用极短的电子波波长获得极高的分辨率。
+\end{definition}
+
+\subsection{光栅衍射}
+
+\begin{definition}{光栅}{grating}
+由大量等宽、等间距的平行狭缝周期性排列而成的光学元件称为\textbf{光栅}。透光缝宽为 $b$，相邻缝间不透光部分宽为 $b'$，则\textbf{光栅常数}为
+\begin{equation}
+    d=b+b'
+\end{equation}
+光栅衍射是\textbf{单缝衍射}与\textbf{多缝干涉}的共同结果。
+\end{definition}
+
+\begin{theorem}[光栅方程]
+相邻两缝发出的光在衍射角 $\varphi$ 方向的光程差为 $d\sin\varphi$。当
+\begin{equation}
+    d\sin\varphi=\pm k\lambda \quad (k=0,1,2,\dots)
+\end{equation}
+时，各缝的光相互加强，形成\textbf{主极大}（亮而细的条纹），该式称为\textbf{光栅方程}。$k$ 为主极大的级次。
+\end{theorem}
+
+\begin{theorem}[光栅衍射的光强分布]
+考虑缝宽对衍射的调制，光栅衍射的光强为
+\begin{equation}
+    I=I_0\left(\frac{\sin u}{u}\right)^2\left(\frac{\sin Nv}{\sin v}\right)^2
+\end{equation}
+其中
+\begin{equation}
+    u=\frac{\pi b\sin\varphi}{\lambda}, \qquad v=\frac{\pi d\sin\varphi}{\lambda}
+\end{equation}
+$N$ 为缝数。相邻两主极大之间有 $N-1$ 个暗纹中心、$N-2$ 个次极大。主极大的亮度受单缝衍射因子 $(\sin u/u)^2$ 调制。
+\end{theorem}
+
+\begin{definition}{缺级}{missing_order}
+若某一方向同时满足光栅主极大条件和单缝衍射暗纹条件
+\begin{equation}
+    d\sin\varphi=\pm k\lambda, \qquad b\sin\varphi=\pm k'\lambda
+\end{equation}
+则该级主极大的光强为零，实际观察不到，称为\textbf{缺级}。缺级条件为
+\begin{equation}
+    \frac{d}{b}=\frac{k}{k'}
+\end{equation}
+即 $k=\dfrac{d}{b}k'$（$k'=1,2,\dots$）级主极大缺级。
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+    % 光栅：多条等宽等间距狭缝（缝中心 y = 1.4, 0.7, 0, -0.7, -1.4）
+    \draw[line width=1.6pt] (0,2.1) -- (0,1.55);
+    \draw[line width=1.6pt] (0,1.25) -- (0,0.85);
+    \draw[line width=1.6pt] (0,0.55) -- (0,0.15);
+    \draw[line width=1.6pt] (0,-0.15) -- (0,-0.55);
+    \draw[line width=1.6pt] (0,-0.85) -- (0,-1.25);
+    \draw[line width=1.6pt] (0,-1.55) -- (0,-2.1);
+    \node[right] at (0.06,1.95) {\small 光栅};
+    % 入射平行光
+    \draw[->,thick] (-1.8,1.4) -- (-0.12,1.4);
+    \draw[->,thick] (-1.8,-1.4) -- (-0.12,-1.4);
+    \node[above] at (-1.15,2.05) {\small 平行光};
+    % 相邻两缝的衍射光（与法线成 30°）
+    \draw[->,thick] (0,0) -- (3.8,2.19);
+    \draw[->,thick] (0,-0.7) -- (3.8,1.49);
+    % 法线与衍射角
+    \draw[dashed] (0,0) -- (2.2,0);
+    \draw[->] (1.35,0) arc (0:30:1.35);
+    \node at (1.95,0.62) {$\varphi$};
+    % 缝距 d
+    \draw[<->] (-0.55,0) -- (-0.55,-0.7);
+    \node[left] at (-0.6,-0.35) {$d$};
+    \draw[dashed,very thin] (-0.55,0) -- (-0.06,0);
+    \draw[dashed,very thin] (-0.55,-0.7) -- (-0.06,-0.7);
+\end{tikzpicture}
+\captionof{figure}{光栅衍射中相邻缝的光程差 $d\sin\varphi$}
+\end{center}
+
+\begin{example}[光栅衍射]
+一光栅的光栅常数 $d=4.8\times10^{-3}\,\mathrm{mm}$，缝宽 $b=1.6\times10^{-3}\,\mathrm{mm}$，总缝数 $N=5000$。以波长 $\lambda=600\,\mathrm{nm}$ 的单色光垂直入射。求：（1）第一级主极大的衍射角；（2）最多可观察到第几级主极大；（3）哪些级次缺级。
+
+\textbf{解}：
+（1）由光栅方程
+\begin{equation*}
+    \sin\varphi_1=\frac{\lambda}{d}
+    =\frac{600\times10^{-9}}{4.8\times10^{-6}}=0.125
+\end{equation*}
+\begin{equation*}
+    \varphi_1\approx 7^\circ 11'
+\end{equation*}
+
+（2）由 $|\sin\varphi|\le1$ 得
+\begin{equation*}
+    k_{\max}\le\frac{d}{\lambda}=\frac{4.8\times10^{-6}}{600\times10^{-9}}=8
+\end{equation*}
+取 $k_{\max}=7$（$k=8$ 对应 $\sin\varphi>1$），故最多看到第 $7$ 级主极大。
+
+（3）缺级条件
+\begin{equation*}
+    \frac{d}{b}=\frac{4.8\times10^{-3}}{1.6\times10^{-3}}=3
+\end{equation*}
+故 $k=3k'$ 级缺级，即在可观察范围内第 $3$、$6$ 级主极大缺级。
+\end{example}
+
+\begin{example}[光栅设计]
+设计一平面光栅，要求白光垂直入射时，在 $30^\circ$ 衍射方向上看到 $\lambda_1=600\,\mathrm{nm}$ 的第二级主极大，但该方向上 $\lambda_2=400\,\mathrm{nm}$ 的第三级主极大不出现。求光栅常数和缝宽。
+
+\textbf{解}：
+由光栅方程
+\begin{equation*}
+    d\sin 30^\circ=2\lambda_1 \Rightarrow d=\frac{2\times600}{0.5}=2400\ \mathrm{nm}=2.4\times10^{-3}\ \mathrm{mm}
+\end{equation*}
+要求 $\lambda_2$ 的第三级缺级，即在该方向同时满足单缝暗纹条件：
+\begin{equation*}
+    b\sin 30^\circ=k'\lambda_2
+\end{equation*}
+而 $d\sin 30^\circ=3\lambda_2$，故
+\begin{equation*}
+    \frac{d}{b}=\frac{3}{k'} \Rightarrow k'=1\ \text{或}\ 2
+\end{equation*}
+当 $k'=1$ 时，$b=d/3=0.80\times10^{-3}\,\mathrm{mm}$；当 $k'=2$ 时，$b=2d/3=1.6\times10^{-3}\,\mathrm{mm}$。两组参数均满足要求。
+\end{example}
+
+\subsection{光的偏振}
+
+\begin{definition}{光的偏振状态}{polarization}
+光是横波，光矢量 $\bm{E}$ 的振动方向垂直于传播方向。按光矢量的振动状态可分为：
+\begin{itemize}
+    \item \textbf{自然光}（非偏振光）：各方向光振动概率相同，可分解为两束振动方向相互垂直、强度相等、互不相干的线偏振光；
+    \item \textbf{线偏振光}：光矢量始终在一个固定平面内振动；
+    \item \textbf{部分偏振光}：某一方向的振动占优势，介于自然光与线偏振光之间；
+    \item \textbf{椭圆（圆）偏振光}：光矢量端点轨迹为椭圆（圆），由两个相互垂直、有恒定相位差的线偏振光合成。
+\end{itemize}
+\end{definition}
+
+\begin{definition}{偏振片与起偏、检偏}{polarizer}
+偏振片只允许某一方向的光振动通过，该方向称为\textbf{偏振化方向}。自然光通过偏振片后成为线偏振光，光强减半：
+\begin{equation}
+    I=\frac{1}{2}I_0
+\end{equation}
+用来产生线偏振光的偏振片称为\textbf{起偏器}，用来检验偏振光的称为\textbf{检偏器}。
+\end{definition}
+
+\begin{theorem}[马吕斯定律]
+强度为 $I_0$ 的线偏振光通过偏振化方向与入射光振动方向夹角为 $\alpha$ 的偏振片后，透射光强为
+\begin{equation}
+    I=I_0\cos^2\alpha
+\end{equation}
+当 $\alpha=0$ 时透射最强，$\alpha=90^\circ$ 时完全消光。
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+    % 自然光入射
+    \draw[->,thick] (-4.9,0) -- (-3.45,0) node[midway,above] {$I_0$};
+    % 起偏器 P1，偏振化方向竖直
+    \draw[fill=gray!12] (-3.4,-1.3) rectangle (-3.1,1.3);
+    \draw[line width=1.1pt] (-3.25,-1.0) -- (-3.25,1.0);
+    \node[below] at (-3.25,-1.35) {$P_1$};
+    % 线偏振光
+    \draw[->,thick] (-3.05,0) -- (-1.75,0) node[midway,above] {$I_1$};
+    % 检偏器 P2
+    \draw[fill=gray!12] (-1.7,-1.3) rectangle (-1.4,1.3);
+    \node[below] at (-1.55,-1.35) {$P_2$};
+    % P2 的偏振化方向与 P1 成 α 角
+    \draw[->,very thick] (-1.55,0.25) -- (-0.86,1.45);
+    \draw[dashed] (-1.55,0.25) -- (-1.55,1.72);
+    \draw[->] (-1.55,1.47) arc (90:60:1.22);
+    \node at (-1.30,1.56) {$\alpha$};
+    % 出射光
+    \draw[->,thick] (-1.35,0) -- (0.15,0) node[midway,above] {$I_2$};
+\end{tikzpicture}
+\captionof{figure}{起偏与检偏：马吕斯定律（$P_1$ 为起偏器，$P_2$ 为检偏器）}
+\end{center}
+
+\begin{example}[三片偏振片]
+一束强度为 $I_0$ 的自然光垂直入射到三个平行放置的偏振片 $P_1$、$P_2$、$P_3$ 上，已知 $P_1$ 与 $P_3$ 的偏振化方向相互垂直。（1）$P_2$ 与 $P_1$ 的夹角 $\theta$ 为多少时透射光强最大？（2）最大光强为多少？
+
+\textbf{解}：
+自然光通过 $P_1$ 后
+\begin{equation*}
+    I_1=\frac{1}{2}I_0
+\end{equation*}
+通过 $P_2$ 后
+\begin{equation*}
+    I_2=I_1\cos^2\theta=\frac{1}{2}I_0\cos^2\theta
+\end{equation*}
+$P_3$ 与 $P_1$ 垂直，故与 $P_2$ 的夹角为 $90^\circ-\theta$：
+\begin{equation*}
+    I_3=I_2\cos^2(90^\circ-\theta)
+    =\frac{1}{2}I_0\cos^2\theta\sin^2\theta
+    =\frac{1}{8}I_0\sin^2 2\theta
+\end{equation*}
+当 $\theta=45^\circ$ 时 $\sin^2 2\theta=1$，透射光强最大：
+\begin{equation*}
+    I_{3,\max}=\frac{1}{8}I_0
+\end{equation*}
+\end{example}
+
+\begin{definition}{布儒斯特定律}{brewster}
+自然光从折射率为 $n_1$ 的介质射向折射率为 $n_2$ 的介质，当入射角满足
+\begin{equation}
+    \tan i_0=\frac{n_2}{n_1}
+\end{equation}
+时，反射光成为振动方向垂直于入射面的完全线偏振光，折射光为部分偏振光（平行入射面的振动占优势）。$i_0$ 称为\textbf{布儒斯特角}。此时反射光线与折射光线相互垂直：
+\begin{equation}
+    i_0+r=\frac{\pi}{2}
+\end{equation}
+当入射角不等于布儒斯特角时，反射光和折射光均为部分偏振光。
+\end{definition}
+
+\begin{property}[布儒斯特定律的应用]
+利用反射光的偏振性，可在照相机镜头前加装偏振片，旋转到合适角度以消除或减弱水面、玻璃等非金属表面的反射光。利用多次折射（或多次反射）也可逐步提高透射光的偏振度，获得近似线偏振光。
+\end{property}
+
+\end{document}
