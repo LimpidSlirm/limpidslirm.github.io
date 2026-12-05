@@ -332,7 +332,7 @@
       
       <a class="index-excerpt index-excerpt__noimg" href="/Jetson-Nano-Headless-Troubleshooting/" target="_self">
         <div>
-          这台 Jetson Nano 的载板上 4 个 USB 3.0 Type-A 口全都不工作，键盘鼠标插上去没有任何反应，显示器也接不了，整台机器只能靠 SSH 操作。麻烦的地方在于系统里还没有可登录的账户，等于连 SSH 都进不去。
+          这台 Jetson Nano 载板上的 4 个 USB 3.0 Type-A 口全都不工作，键鼠插上去没反应，也没有显示器可接。系统里连个能登录的账户都没有，所以开 SSH 也进不去。最后是四条互相独立的故障叠在一起：进不了系统、无线连不上、USB Hub 不枚举、拔掉适配器就断电。下面按故障分开写，每段给现象、成因、可复制的命令，以及判断时容易踩的坑。
         </div>
       </a>
 
